@@ -12,17 +12,19 @@ public class BorrowEquipmentService
     private readonly IEquipmentRepository _equipmentRepository;
     private readonly IBorrowingRepository _borrowingRepository;
     private readonly IUnitOfWork _unitOfWork;
+    private readonly TimeProvider _clock;
 
     public BorrowEquipmentService(
         IStudentRepository studentRepository,
         IEquipmentRepository equipmentRepository,
         IBorrowingRepository borrowingRepository,
-        IUnitOfWork unitOfWork)
+        IUnitOfWork unitOfWork, TimeProvider? clock = null)
     {
         _studentRepository = studentRepository;
         _equipmentRepository = equipmentRepository;
         _borrowingRepository = borrowingRepository;
         _unitOfWork = unitOfWork;
+        _clock = clock ?? TimeProvider.System;
     }
 
     public async Task<BorrowEquipmentResult> ExecuteAsync(
@@ -60,7 +62,7 @@ public class BorrowEquipmentService
             return BorrowEquipmentResult.Fail($"Equipment '{equipment.Name}' is not currently available.");
 
         // Dates are local calendar dates (BR-11): checkout is today.
-        var checkoutDate = DateOnly.FromDateTime(DateTime.Now);
+        var checkoutDate = DateOnly.FromDateTime(_clock.GetLocalNow().DateTime);
         var expectedReturnDate = DateOnly.FromDateTime(request.ExpectedReturnDate);
         if (expectedReturnDate <= checkoutDate)
             return BorrowEquipmentResult.Fail("The expected return date must be later than the checkout date (today).");

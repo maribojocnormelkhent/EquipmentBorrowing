@@ -1,0 +1,104 @@
+--- Page 1 ---
+ITSD81 — Laboratory Activity 6
+Automated Verification and Regression Testing of an
+API-Driven Desktop Application
+I. Title and Overview
+Continue your Campus Equipment Borrowing System from Laboratories 1–5. Design and implement automated verification
+for your own application, investigate defects, correct them where possible, and demonstrate regression stability.
+Performance Task 6 uses instructor-defined tests and a supplied RouteWatch application; this activity asks you to design
+meaningful checks of your own system. Do not build another unrelated starter project.
+II. Learning Outcomes
+1. Design repeatable xUnit checks for business behavior and HTTP contracts.
+2. Verify PostgreSQL relationships, constraints and all-or-nothing transactions using isolated data.
+3. Diagnose failures across UI, HTTP, application and database boundaries and retest corrections.
+4. Trace use cases and business rules to actual tests, outcomes and evidence.
+5. Explain the limits of test doubles, automated results and manual acceptance evidence.
+III. Scenario / Problem Statement
+Your laboratory staff depend on accurate equipment records, consistent borrowing and reliable API access. Your team
+must show that the application remains correct after changes and that its data remains safe when operations fail.
+Investigate any defects you find and record honest results.
+IV. Authoritative Requirements
+The Lab 4 handout and use-case suite govern UC-01–09 and UC-12–16 and BR-01–19. The Lab 5 reference governs
+API-01–16, HTTP responses and the API-driven desktop architecture. These sources remain authoritative; do not recreate
+their complete specifications. The companion accompanying Test Case Suite defines the required verification objectives
+and traceability and execution templates in the accompanying reference provide concise records. Where a published
+specification is genuinely unclear, document the ambiguity rather than changing it silently.
+V. Functional and Verification Scope
+Verify all fourteen required use cases and exercise all sixteen API contracts. Implement all 22 automated scenario
+objectives: TC6-U01–U09, TC6-U12–U16 and TC6-E01–E08. Complete two manual acceptance checks, MA6-01 and
+MA6-02. Multiple methods, parameterized cases and reusable fixtures are acceptable; no exact number of xUnit methods
+is required. Each scenario must map to meaningful, enabled assertions. An automated success result alone does not
+prove that assertions are meaningful or that the application is correct.
+VI. Technical Testing Requirements
+Create working xUnit test project(s) in the continued solution. Exercise the ASP.NET Core HTTP pipeline for tests claiming
+real routing or HTTP status verification. Exercise PostgreSQL for database constraints, relational state, persistence and
+1
+
+--- Page 2 ---
+transaction claims. Test doubles may isolate pure application rules and simulate client-side transport failures; identify what
+each double can and cannot prove. For an interrupted commit, distinguish unknown outcome from confirmed rollback and
+do not automatically retry before checking state.
+VII. Test Environment and Isolation
+Use a disposable, isolated PostgreSQL test database, deterministic S1–S4/E1–E7 fixtures and documented relative test
+date D described in the suite. Reset or isolate data independently for every scenario; no execution-order dependency is
+allowed. Automate persisted-state checks with fresh contexts/connections. Verify the actual API restart using either a
+documented integration harness or supervised manual verification; record the method and evidence. Do not use SQLite or
+EF Core InMemory as evidence of PostgreSQL rollback or constraints. Docker and paid services are not required. Protect
+real data and exclude credentials from the repository.
+VIII. Defect Diagnosis and Regression
+Record expected versus observed behavior, likely layer, related UC/BR/API, evidence, correction and retest. Investigate
+failures without concealing them or disabling relevant assertions. A failure response alone does not prove database
+rollback: inspect state independently. Re-run affected tests and the broader relevant regression suite after fixes. If a defect
+remains unresolved, retain the failing test and disclose the limitation.
+IX. Cross-Laboratory Traceability
+Continue one repository. Identify the authentic Lab 5 submitted commit, existing `lab5-submitted` tag, or verifiable
+snapshot; disclose missing history rather than fabricating it. Identify the final Lab 6 revision with `lab6-submitted`. Complete
+the companion matrix UC → BR → API → TC6 → actual test → execution result → evidence, including all fourteen UCs
+and all sixteen APIs. The actual implementation and execution columns must reflect real work.
+X. Deliverables and Submission
+Submit the cumulative source repository, working xUnit projects and all required scenario implementations; reproducible
+fixture and environment setup; concise execution and defect/correction/retest records; completed traceability; MA6-01/02
+evidence; README with test setup and execution; and authentic baseline and final revision references. Use test output,
+HTTP captures, targeted PostgreSQL readback, source inspection and short demonstrations as appropriate. TC6-E08
+requires automated fresh-connection checks; the actual restart may be verified with a documented integration harness or
+supervised manually. Do not submit dozens of redundant screenshots. Work individually or in a confirmed pair. Each pair
+member submits individually, with both partners' full names and student IDs in a private comment or elsewhere in each
+submission; an individual supplies their own name and student ID. Partners may reference the same repository.
+XI. Duration and Collaboration
+Exactly two weeks. Week 1: prepare test infrastructure and deterministic fixtures, implement use-case/API verification
+and investigate initial defects. Week 2: complete edge/failure tests, PostgreSQL constraints and rollback, manual
+integration checks, corrections and regression runs, traceability and evidence.
+XII. Constraints
+No new business modules, full UI automation, fixed mocking library, mandatory coverage percentage, exact test-method
+count, enterprise infrastructure or new self-contained Windows release is required. Do not repeat RouteWatch or provide a
+new defective application. Preserve existing functionality and history; do not fabricate old commits or tags.
+2
+
+--- Page 3 ---
+XIII. Weighted Assessment Rubric
+Criterion Weight Published partial credit
+R1 — Automated Use-Case Verification 30% UC-01–05 10%; UC-06 4%; UC-07–09 6%; UC-12–16 10%.
+R2 — API Contract Verification 15% API-01–16 HTTP contracts 12%; OpenAPI consistency 3%.
+R3 — PostgreSQL Integrity and 20% Database uniqueness/constraints 5%; limits and relational integrity 5%; atomic
+Transactional Verification rollback 7%; stale/conflicting active-item protection 3%.
+R4 — Edge-Case and Recovery Testing 15% Invalid requests/protocol responses 5%; transport/server failures and unknown
+outcomes 6%; persistence/recovery 4%.
+R5 — Desktop Integration and Manual 10% Responsiveness and HTTP error handling 6%; independent API and
+Acceptance cross-client consistency 4%.
+R6 — Test Quality, Traceability and 10% Independent repeatable design 4%; traceability and execution/defect/retest
+Evidence evidence 4%; documentation and authentic baseline 2%.
+Total 100%
+Assess meaningful enabled assertions and their actual scope, not merely green output. A well-designed executed test that
+detects an unresolved application defect can earn verification/test-quality credit; assess the affected application behavior
+independently. Award proportional credit for incomplete work and avoid repeating one underlying deduction across
+unrelated criteria. No hidden test count, commit count, naming, mocking library, coverage or visual-style requirements
+apply. A separate late deduction of 10 points on a 100-point scale has a zero floor; the instructor must confirm the final
+assignment scale before publication.
+XIV. Demonstration and Acceptance Checklist
+- [ ] All 22 automated objectives and API-01–16 have identifiable assertions and execution results.
+- [ ] Isolated fixtures, genuine PostgreSQL constraints, independent rollback readback, automated fresh-connection checks
+and harness-based or supervised manual restart verification are demonstrated.
+- [ ] MA6-01 and MA6-02 show responsive desktop behavior and the independent API/HTTP boundary.
+- [ ] Defects, corrections and retests are honestly recorded, including unresolved issues.
+- [ ] Traceability, baseline/final revision, README and compact evidence are complete.
+3

@@ -104,9 +104,9 @@ internal static class ApiEndpoints
         .Produces<ApiError>(409)
         .Produces<ApiError>(500);
 
-        api.MapPost("/borrowings", async Task<IResult> (CheckoutInput input, BorrowEquipmentService service, CancellationToken ct) =>
+        api.MapPost("/borrowings", async Task<IResult> (CheckoutInput input, BorrowEquipmentService service, TimeProvider clock, CancellationToken ct) =>
         {
-            if (input.StudentId <= 0 || input.EquipmentId <= 0 || input.ExpectedReturnDate <= DateOnly.FromDateTime(DateTime.Now))
+            if (input.StudentId <= 0 || input.EquipmentId <= 0 || input.ExpectedReturnDate <= DateOnly.FromDateTime(clock.GetLocalNow().DateTime))
                 return Invalid("Provide student and equipment IDs and a return date after today.");
             var result = await service.ExecuteAsync(new(input.StudentId, input.EquipmentId, input.ExpectedReturnDate.ToDateTime(TimeOnly.MinValue)), ct);
             return result.Success ? Results.Created($"/api/v1/borrowings/{result.Borrowing!.Id}", ToDto(result.Borrowing)) : Failure(result.ErrorMessage!);
@@ -118,11 +118,11 @@ internal static class ApiEndpoints
         .Produces<ApiError>(409)
         .Produces<ApiError>(500);
 
-        api.MapPost("/checkout-requests", async Task<IResult> (BatchInput input, CheckOutMultipleService service, CancellationToken ct) =>
+        api.MapPost("/checkout-requests", async Task<IResult> (BatchInput input, CheckOutMultipleService service, TimeProvider clock, CancellationToken ct) =>
         {
             if (input.StudentId <= 0 || input.EquipmentIds is null || input.EquipmentIds.Length < 2 ||
                 input.EquipmentIds.Any(id => id <= 0) || input.EquipmentIds.Distinct().Count() != input.EquipmentIds.Length ||
-                input.ExpectedReturnDate <= DateOnly.FromDateTime(DateTime.Now))
+                input.ExpectedReturnDate <= DateOnly.FromDateTime(clock.GetLocalNow().DateTime))
                 return Invalid("Provide a student ID, at least two distinct equipment IDs and a return date after today.");
             var result = await service.ExecuteAsync(new(input.StudentId, input.EquipmentIds, input.ExpectedReturnDate.ToDateTime(TimeOnly.MinValue)), ct);
             return result.Success ? Results.Json(new BatchDto(result.Value!.Select(ToDto).ToArray()), statusCode: 201) : Failure(result.Message);

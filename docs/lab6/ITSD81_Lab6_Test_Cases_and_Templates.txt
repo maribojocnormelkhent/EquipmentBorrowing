@@ -1,0 +1,924 @@
+--- Page 1 ---
+ITSD81 — Laboratory Activity 6 Test Case Suite
+This suite specifies 22 automated objectives and two manual checks. The Lab 4 Use Case Suite and Lab 5 API and
+Acceptance Reference remain authoritative. Map each automated case to identifiable enabled xUnit assertions; one case
+need not equal one test method.
+Controlled fixtures and isolation
+Use isolated disposable PostgreSQL data and reset independently for each test and subcase. Let D be a documented
+fixed local calendar date, using a controlled clock or equivalent deterministic arrangement. S1: ST-100 Ada, eligible, E1
+active and E3 returned. S2: ST-200 Ben, ineligible, no active borrowing. S3: ST-300 Cara, eligible, E4 and E5 active. S4:
+ST-400 Dani, eligible, no borrowings. E1: EQ-001 Camera unavailable, S1 active, borrowed D-9, expected D-1. E2:
+EQ-002 Laptop available. E3: EQ-003 Projector available, S1 returned D-2, borrowed D-8, expected D+2. E4/E5: EQ-004
+Tablet/EQ-005 Microphone unavailable, S3 active, borrowed D-7, expected D+2. E6/E7: EQ-006 Tripod/EQ-007 Speaker
+available. Use IDs resolved from the API. Reset between borrowing-limit subcases. All test data is fictitious.
+Exercise the real ASP.NET Core HTTP pipeline for routing claims and actual PostgreSQL for constraint, persistence and
+transaction claims. SQLite and EF Core InMemory do not prove PostgreSQL behavior. Fakes may isolate pure logic or
+simulate client transport failures; record their limitations. Automate fresh independent PostgreSQL connection/context
+persistence checks. Verify actual API process restart either with a documented integration harness or through a supervised
+manual check; record which method was used. A failed HTTP response does not prove rollback. If a connection is
+interrupted during commit, the outcome is unknown until independently verified; do not automatically retry. Protect
+credentials and real data.
+TC6-U01 — Catalog
+Field Specification
+Test Case ID TC6-U01
+Test Case Name Catalog
+Related Requirements UC-01; BR-05–07,10,19; API-01
+Objective Assert IDs, names, availability and empty results
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Get catalog with seeded and empty data.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 200 exact seven items with availability, then []
+Expected Database State No changes
+Required Assertions Assert IDs, names, availability and empty results
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance Missing catalog entries suggest a repository filter or seed issue; correct rows with incorrect availability
+suggest stale projection or status mapping.
+1
+
+--- Page 2 ---
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-U02 — Available filtering
+Field Specification
+Test Case ID TC6-U02
+Test Case Name Available filtering
+Related Requirements UC-02; BR-10,19; API-01
+Objective Assert inclusion and exclusion of E1/E4/E5
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. GET available=true; repeat with none available.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 200 E2/E3/E6/E7 only, then []
+Expected Database State No changes
+Required Assertions Assert inclusion and exclusion of E1/E4/E5
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If borrowed items appear, inspect the availability predicate and current database state; if available
+items are missing, check the filter and fixture reset.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-U03 — Single borrowing
+Field Specification
+Test Case ID TC6-U03
+Test Case Name Single borrowing
+Related Requirements UC-03; BR-08–11,14–16,19; API-10,13
+Objective Assert ID, date, Location, active record and persisted item
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. POST S4/E2 due D+2, GET Location, query fresh.
+2. Compare observed results with the expected outcome and record evidence.
+2
+
+--- Page 3 ---
+Expected HTTP Result 201 and 200 with active record
+Expected Database State One S4/E2 record; E2 unavailable
+Required Assertions Assert ID, date, Location, active record and persisted item
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance A 201 without a fresh row points to commit or database-target problems; a row with an available item
+points to an incomplete state update.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-U04 — Active borrowings
+Field Specification
+Test Case ID TC6-U04
+Test Case Name Active borrowings
+Related Requirements UC-04; BR-14,19; API-14
+Objective Assert exact IDs and related records; exclude returned E3
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. GET status=Active.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 200 E1/E4/E5 with correct students
+Expected Database State No changes
+Required Assertions Assert exact IDs and related records; exclude returned E3
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance Returned items in active results suggest a status predicate error; wrong student or item names suggest
+incorrect joins or serialization.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-U05 — Return and history
+Field Specification
+Test Case ID TC6-U05
+Test Case Name Return and history
+Related Requirements UC-05; BR-10,13–14,19; API-12,13
+3
+
+--- Page 4 ---
+Objective Assert transition, date, original identity and repeat unchanged
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Return S1/E1, GET and return again.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 200 Returned dated D, then 409
+Expected Database State Same record retained; E1 available
+Required Assertions Assert transition, date, original identity and repeat unchanged
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If the record vanishes, inspect deletion rather than status transition; if it remains active or the item
+unavailable, inspect the return transaction.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-U06 — Atomic multi-item success
+Field Specification
+Test Case ID TC6-U06
+Test Case Name Atomic multi-item success
+Related Requirements UC-06; BR-08–12,14–16,19; API-11
+Objective Assert both record IDs, references and item states
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. POST S4 checkout E2/E6 due D+2; inspect fresh DB.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 201 two borrowings
+Expected Database State Two active records; both items unavailable
+Required Assertions Assert both record IDs, references and item states
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance One missing borrowing or an item still available suggests incomplete coordination or save scope;
+compare both rows and both item states.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+4
+
+--- Page 5 ---
+TC6-U07 — Student history
+Field Specification
+Test Case ID TC6-U07
+Test Case Name Student history
+Related Requirements UC-07; BR-14,19; API-03,15
+Objective Assert associations, dates, status and empty/missing
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. GET S1, S4 and missing student history.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 200 S1 active E1/returned E3; [] S4; missing 404
+Expected Database State No changes
+Required Assertions Assert associations, dates, status and empty/missing
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance Another student’s record suggests a missing student-ID filter; 404 for an existing student with no history
+suggests missing-versus-empty handling.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-U08 — Equipment history
+Field Specification
+Test Case ID TC6-U08
+Test Case Name Equipment history
+Related Requirements UC-08; BR-14,19; API-07,16
+Objective Assert correct student/item relationships and empty/missing
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. GET E1, E3, E2 and missing item history.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 200 E1 active S1, E3 returned S1, E2 []; missing 404
+Expected Database State No changes
+5
+
+--- Page 6 ---
+Required Assertions Assert correct student/item relationships and empty/missing
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance Wrong borrower or another item’s record suggests an incorrect equipment foreign-key predicate or join;
+distinguish missing item from empty history.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-U09 — Search and ordering
+Field Specification
+Test Case ID TC6-U09
+Test Case Name Search and ordering
+Related Requirements UC-09; BR-17,19; API-14
+Objective Assert case-insensitive partial matches, filters, combined criteria and deterministic ordering
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Search each field, all status filters, both sort fields/directions, combination, reset and equal-date ties.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 200 correct sets/order, [] on no matches, stable ID tie-break
+Expected Database State No changes
+Required Assertions Assert case-insensitive partial matches, filters, combined criteria and deterministic ordering
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance Incorrect membership suggests normalization/filter composition; unstable tied dates suggest the
+borrowing-ID tie-break is missing.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-U12 — Register student
+Field Specification
+Test Case ID TC6-U12
+Test Case Name Register student
+Related Requirements UC-12; BR-01–02,16,19; API-03,04
+Objective Assert identity, defaults, fields, Location and persisted row
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+6
+
+--- Page 7 ---
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. POST unique ST-500, follow Location and read fresh.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 201 generated ID/Location and eligible=true; GET 200
+Expected Database State One durable student
+Required Assertions Assert identity, defaults, fields, Location and persisted row
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance A missing generated ID or Location suggests response mapping; a missing fresh row suggests commit
+or database-target configuration.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-U13 — Update student
+Field Specification
+Test Case ID TC6-U13
+Test Case Name Update student
+Related Requirements UC-13; BR-01–03,14,16,19; API-02,03,05,15
+Objective Assert edited data and unchanged active/returned foreign keys
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Send GET /api/v1/students?search=ST-100 and assert S1 is returned; send a non-matching search
+and assert an empty array.
+2. GET S1, PUT changed name/contact, and GET S1 history.
+3. Query a fresh database connection and compare observations.
+Expected HTTP Result Both search requests return 200: the first includes S1 and the second returns []; GET/PUT and history
+return 200 with updated student and original history.
+Expected Database State Same ID and borrowing relationships
+Required Assertions Assert API-02 matching and no-match results, updated fields, stable identity and unchanged
+active/returned foreign keys.
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If search misses S1 or returns unrelated matches, inspect API-02 query normalization and filter. If edits
+erase history, inspect identity/foreign-key mapping.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+7
+
+--- Page 8 ---
+TC6-U14 — Eligibility transitions
+Field Specification
+Test Case ID TC6-U14
+Test Case Name Eligibility transitions
+Related Requirements UC-14; BR-04,08,13–14,19; API-06,10,12
+Objective Assert restriction, no new loan, return and re-enabled issue
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Restrict S1, attempt E2 issue, return E1, permit S1, issue E2.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 200 restriction; 409 issue; 200 return/permit; 201 issue
+Expected Database State Original loan survives restriction and history survives return
+Required Assertions Assert restriction, no new loan, return and re-enabled issue
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If a restricted student borrows, inspect eligibility revalidation; if return fails, check that restriction is not
+incorrectly applied to returns.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-U15 — Register equipment
+Field Specification
+Test Case ID TC6-U15
+Test Case Name Register equipment
+Related Requirements UC-15; BR-05–06,10,16,19; API-07,08
+Objective Assert identity, default, duplicate rejection and durable row
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. POST EQ-008, follow Location, attempt duplicate EQ-001.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 201 generated ID and available=true; duplicate 409
+Expected Database State One new available item and no duplicate
+8
+
+--- Page 9 ---
+Required Assertions Assert identity, default, duplicate rejection and durable row
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If duplicate identifiers are accepted, inspect normalization and unique enforcement; if a new item is
+unavailable, inspect the registration default.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-U16 — Update equipment
+Field Specification
+Test Case ID TC6-U16
+Test Case Name Update equipment
+Related Requirements UC-16; BR-05–07,10,14,16,19; API-07,09,16
+Objective Assert update and unchanged availability/relationships
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Edit E1 descriptive field and retrieve history.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 200 updated details; original active record
+Expected Database State Same ID, unavailable state and history
+Required Assertions Assert update and unchanged availability/relationships
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If an edit changes availability, inspect the update DTO and field mapping; if history vanishes, inspect
+stable identity and relationships.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-E01 — Normalized uniqueness
+Field Specification
+Test Case ID TC6-E01
+Test Case Name Normalized uniqueness
+Related Requirements UC-12–13,15–16; BR-01,03,05,07,16; API-04,05,08,09
+Objective Assert normalization and real database rejection with fresh counts
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+9
+
+--- Page 10 ---
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Create/update case and whitespace variants; directly attempt duplicates in disposable PostgreSQL.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 409 duplicate; database rejects bypass
+Expected Database State No duplicate or invalid change
+Required Assertions Assert normalization and real database rejection with fresh counts
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If API and direct database behavior differ, compare normalization with the actual PostgreSQL unique
+constraint and index.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-E02 — Limit boundaries
+Field Specification
+Test Case ID TC6-E02
+Test Case Name Limit boundaries
+Related Requirements UC-03,06; BR-08–12,15; API-10,11
+Objective Assert each status, exact counts and fresh item states
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Reset per subcase: S3+E2 via API-10; S1+E2/E6 via API-11; S3+E2/E6 via API-11.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 201 single, 201 multi, 409 over-limit
+Expected Database State First two reach exactly three; third has no partial writes
+Required Assertions Assert each status, exact counts and fresh item states
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If exact-limit requests fail or over-limit succeeds, inspect the current active count and distinct
+requested-item count; compare fresh rows.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-E03 — Protocol errors
+Field Specification
+10
+
+--- Page 11 ---
+Test Case ID TC6-E03
+Test Case Name Protocol errors
+Related Requirements UC-03,06,09,12,15; BR-08–12,17–18; API-04,08,10,11,14
+Objective Assert each status, safe error body and fresh database state
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Send invalid JSON/fields/date, missing resource, unknown route, wrong method and business
+conflict.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 400 invalid; 404 missing/unknown; 405 unsupported known method; 409 business conflict
+Expected Database State Rejected writes leave state unchanged
+Required Assertions Assert each status, safe error body and fresh database state
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance A 404 instead of 405 suggests route/method registration; a 500 for malformed input suggests binding or
+exception mapping rather than business validation.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-E04 — PostgreSQL rollback
+Field Specification
+Test Case ID TC6-E04
+Test Case Name PostgreSQL rollback
+Related Requirements UC-06; BR-12,15–16,18; API-11
+Objective Assert fault reached after write, failure and identical independent fresh state
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Record baseline; induce failure after an actual PostgreSQL write attempt inside transaction; dispose
+context and query new connection.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result Known reachable failure returns safe 500
+Expected Database State No request rows; E2/E6 unchanged from baseline
+Required Assertions Assert fault reached after write, failure and identical independent fresh state
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+11
+
+--- Page 12 ---
+Diagnostic Guidance If one item remains borrowed after failure, inspect the transaction boundary, premature commits and
+whether both item updates share it; compare independent fresh reads.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-E05 — Stale and conflicting state
+Field Specification
+Test Case ID TC6-E05
+Test Case Name Stale and conflicting state
+Related Requirements UC-03,06; BR-10,15–16; API-10,11
+Objective Assert conflict, active count, other item and actual database rejection
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Observe E2 available, issue in another context, submit stale request, and directly attempt second
+active row in PostgreSQL.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result First 201; stale request 409; DB rejects conflicting active row
+Expected Database State One active E2 record; no partial other changes
+Required Assertions Assert conflict, active count, other item and actual database rejection
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If the stale request succeeds, inspect revalidation; if a direct duplicate active row succeeds, inspect the
+actual PostgreSQL constraint.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-E06 — Optional and protected fields
+Field Specification
+Test Case ID TC6-E06
+Test Case Name Optional and protected fields
+Related Requirements UC-13,16; BR-02–03,06–07,14,16; API-05,09
+Objective Assert nulls, statuses and fresh before/after rows
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+12
+
+--- Page 13 ---
+Test Procedure 1. Clear optional fields; try blank required, duplicate and isAvailable update.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP Result 200 clear; 400 invalid/protected; 409 duplicate
+Expected Database State Optional fields cleared; invalid edits leave availability/history intact
+Required Assertions Assert nulls, statuses and fresh before/after rows
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If null does not clear a field, inspect update binding; if availability changes through description editing,
+inspect protected-field mapping.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+TC6-E07 — Transport and uncertain outcome
+Field Specification
+Test Case ID TC6-E07
+Test Case Name Transport and uncertain outcome
+Related Requirements UC-03,06; BR-18–19; API-10,11
+Objective Assert distinct handling, no automatic retry and fresh all-or-none state
+Preconditions Use a controlled HTTP test double for transport outcomes; a reachable API with a controlled server
+fault and isolated PostgreSQL for actual persistence claims.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. E07a: use a controlled HTTP test double to simulate an unreachable API and verify client handling
+without an HTTP response.
+2. E07b: use a reachable API to produce a controlled safe 500 and inspect the client response.
+3. E07c: simulate loss of commit acknowledgement; verify the client reports an unknown outcome, does
+not automatically retry, and checks fresh PostgreSQL state before any subsequent action. When
+claiming transactional state, use genuine PostgreSQL; a simulated acknowledgement loss alone
+proves only client behavior.
+Expected HTTP Result No HTTP response for unreachable; safe 500 for reachable error; unknown commit outcome remains
+unknown until verified
+Expected Database State Known failure no partial writes; unknown outcome checked fresh
+Required Assertions E07a: assert transport failure and no HTTP response. E07b: assert a received 500 and safe
+server-error feedback. E07c: assert unknown-outcome feedback and no automatic retry; assert any
+claimed persisted all-or-none state using a fresh independent PostgreSQL read.
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If the client reports an HTTP status for an unreachable API, inspect transport exception handling. If a
+received 500 looks like connection refusal, inspect status mapping and server logs. If a retry occurs
+before state is checked, inspect retry policy and commit-acknowledgement handling; compare a fresh
+PostgreSQL read rather than assuming rollback.
+13
+
+--- Page 14 ---
+Evidence Identify the mechanism for E07a, E07b and E07c; provide test output and relevant response/transport
+traces, retry observations, plus fresh PostgreSQL readback for each claimed transactional state.
+TC6-E08 — Fresh connections and restart
+Field Specification
+Test Case ID TC6-E08
+Test Case Name Fresh connections and restart
+Related Requirements UC-03,05,12,15; BR-13–14,19; API-03,07,10,12,13
+Objective Automate persistence checks across disposed contexts and fresh connections; verify actual API restart
+using a documented integration harness or supervised manual verification.
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Automated: create student/equipment and issue a borrowing; dispose the original context and assert
+all state through a fresh PostgreSQL connection/context. Return the item and assert retained history
+and availability using another fresh connection.
+2. Restart verification: use a documented integration harness OR a supervised manual check to stop
+and restart the actual API process, retrieve the created/returned records and compare them with fresh
+PostgreSQL state. Record the chosen method and outcome.
+Expected HTTP Result 201 for creates/issue and 200 for retrieval/return; after the actual restart, retrieval returns 200 with the
+same persisted state.
+Expected Database State Records and returned history survive with consistent states
+Required Assertions Automated xUnit assertions verify IDs, values, relationships and return state through fresh
+connections/contexts. The actual restart is separately evidenced by assertions in a documented
+integration harness or by recorded supervised manual observations; no process-management harness
+is mandatory.
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If a fresh context loses records, check save/commit and database connection target. If only restart
+loses them, inspect seed/reset behavior and process configuration. If return history disappears, inspect
+deletion and relationship mapping.
+Evidence Provide automated test output and fresh PostgreSQL readback, plus either the integration-harness
+result or supervised manual restart steps, observations and relevant HTTP/database evidence.
+MA6-01 — Desktop responsiveness
+Field Specification
+Test Case ID MA6-01
+Test Case Name Desktop responsiveness
+Related Requirements UC-01–09,12–16; BR-18–19; API-01–16
+14
+
+--- Page 15 ---
+Objective Record observed UI behavior, failure and recovery; no UI automation
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Introduce delayed HTTP response; observe loading and interact; stop API then restore.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP / UI Responsive UI, loading state and understandable unreachable API handling
+Observation
+Expected Database State No unintended writes
+Required Observations Record observed UI behavior, failure and recovery; no UI automation
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If the window freezes during delay, inspect awaited HTTP calls and UI-thread blocking; if no-response
+and 500 messages match, inspect error mapping.
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+MA6-02 — Independent API and synchronization
+Field Specification
+Test Case ID MA6-02
+Test Case Name Independent API and synchronization
+Related Requirements UC-01–09,12–16; BR-14,18–19; API-01–16
+Objective Record HTTP/UI observations and source inspection showing HTTP-only desktop
+Preconditions Reset isolated PostgreSQL fixture and start the relevant API or client; use a fake only when explicitly
+specified.
+Test Data S1–S4 and E1–E7 relative to D as described above; add distinct values as specified.
+Test Procedure 1. Run API without desktop, compare OpenAPI, change data from independent client, refresh desktop
+and inspect dependencies.
+2. Compare observed results with the expected outcome and record evidence.
+Expected HTTP / UI Independent API works; OpenAPI consistent; UI refreshes
+Observation
+Expected Database State One persisted change reflected in both clients
+Required Observations Record HTTP/UI observations and source inspection showing HTTP-only desktop
+Failure Indicators Any required result differs, an unrelated row changes, or a relevant assertion is missing or disabled.
+Diagnostic Guidance If the API works only with Avalonia running, inspect host startup; stale desktop data suggests refresh
+logic; direct DbContext references indicate a boundary violation.
+15
+
+--- Page 16 ---
+Evidence Record implementation or manual method, expected and observed results, execution status, relevant
+HTTP output, fresh database readback and/or UI/source evidence.
+Cross-laboratory coverage matrix
+Complete implementation, execution and evidence columns in the companion template. U and E abbreviate TC6-U and
+TC6-E; MA6-01 and MA6-02 provide manual acceptance.
+UC UC-01
+BR BR-05–07,10,19
+API API-01
+TC6 U01,E07
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+UC UC-02
+BR BR-10,19
+API API-01
+TC6 U02
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+UC UC-03
+BR BR-08–11,14–16,19
+API API-10,13
+TC6 U03,E02,E03,E05,E07,E08
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+UC UC-04
+BR BR-14,19
+16
+
+--- Page 17 ---
+API API-14
+TC6 U04,U09
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+UC UC-05
+BR BR-10,13–14,19
+API API-12,13
+TC6 U05,U14,E08
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+UC UC-06
+BR BR-08–12,14–16,19
+API API-11
+TC6 U06,E02–E05,E07
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+UC UC-07
+BR BR-14,19
+API API-03,15
+TC6 U07
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+17
+
+--- Page 18 ---
+UC UC-08
+BR BR-14,19
+API API-07,16
+TC6 U08,U16
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+UC UC-09
+BR BR-17,19
+API API-14
+TC6 U09,E03
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+UC UC-12
+BR BR-01–02,16,19
+API API-03,04
+TC6 U12,E01,E08
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+UC UC-13
+BR BR-01–03,14,16,19
+API API-02,03,05,15
+TC6 U13,E01,E06
+Actual test implementation
+(student completes)
+18
+
+--- Page 19 ---
+Execution result (student
+completes)
+Evidence (student completes)
+UC UC-14
+BR BR-04,08,13–14,19
+API API-06,10,12
+TC6 U14
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+UC UC-15
+BR BR-05–06,10,16,19
+API API-07,08
+TC6 U15,E01,E08
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+UC UC-16
+BR BR-05–07,10,14,16,19
+API API-07,09,16
+TC6 U16,E01,E06
+Actual test implementation
+(student completes)
+Execution result (student
+completes)
+Evidence (student completes)
+U and E references abbreviate `TC6-U` and `TC6-E`. MA6-01 and MA6-02 provide manual UI, OpenAPI and architecture
+evidence alongside automated checks. The list below identifies at least one automated scenario that must exercise each
+API through the real HTTP pipeline.
+19
+
+--- Page 20 ---
+API contract Automated Actual HTTP test / result / evidence
+scenario(s)
+API-01 U01,U02
+API-02 U13
+API-03 U07,U12,U1
+3
+API-04 U12,E01
+API-05 U13,E01,E0
+6
+API-06 U14
+API-07 U08,U15,U1
+6
+API-08 U15,E01
+API-09 U16,E01,E0
+6
+API-10 U03,U14,E0
+2,E03,E05,E
+07,E08
+API-11 U06,E02–E
+05,E07
+API-12 U05,U14,E0
+8
+API-13 U03,U05,E0
+8
+API-14 U04,U09,E0
+3
+API-15 U07,U13
+API-16 U08,U16
+ITSD81 — Laboratory Activity 6: Traceability and Test
+Execution Templates
+Complete these concise tables with actual evidence; do not invent history or mark unexecuted/disabled assertions as
+passed. The published Lab 4 Use Case Suite and Lab 5 API Reference remain authoritative.
+Implementation baseline record
+Field Student entry
+Authentic Lab 5 submitted
+commit, existing
+`lab5-submitted` tag, or
+verifiable snapshot
+20
+
+--- Page 21 ---
+How the baseline was verified;
+missing history or limitations
+Final Lab 6 commit and
+`lab6-submitted` tag
+Test project(s), isolated
+PostgreSQL setup, fixture/reset
+and D
+Significant refactoring and
+reproducible execution
+instructions
+Requirements traceability matrix
+Enter actual test method(s), execution result and evidence location; scenario IDs are requirements, not proof of execution.
+Rows may share implementation when each objective has meaningful enabled assertions. API coverage is completed by
+the UC rows and the API coverage check below.
+UC UC-01
+BR BR-05–07,10,19
+API API-01
+TC6 U01,E07
+Actual test implementation
+Execution result
+Evidence
+UC UC-02
+BR BR-10,19
+API API-01
+TC6 U02
+Actual test implementation
+Execution result
+Evidence
+UC UC-03
+BR BR-08–11,14–16,19
+API API-10,13
+TC6 U03,E02,E03,E05,E07,E08
+Actual test implementation
+Execution result
+21
+
+--- Page 22 ---
+Evidence
+UC UC-04
+BR BR-14,19
+API API-14
+TC6 U04,U09
+Actual test implementation
+Execution result
+Evidence
+UC UC-05
+BR BR-10,13–14,19
+API API-12,13
+TC6 U05,U14,E08
+Actual test implementation
+Execution result
+Evidence
+UC UC-06
+BR BR-08–12,14–16,19
+API API-11
+TC6 U06,E02–E05,E07
+Actual test implementation
+Execution result
+Evidence
+UC UC-07
+BR BR-14,19
+API API-03,15
+TC6 U07
+Actual test implementation
+Execution result
+Evidence
+UC UC-08
+22
+
+--- Page 23 ---
+BR BR-14,19
+API API-07,16
+TC6 U08,U16
+Actual test implementation
+Execution result
+Evidence
+UC UC-09
+BR BR-17,19
+API API-14
+TC6 U09,E03
+Actual test implementation
+Execution result
+Evidence
+UC UC-12
+BR BR-01–02,16,19
+API API-03,04
+TC6 U12,E01,E08
+Actual test implementation
+Execution result
+Evidence
+UC UC-13
+BR BR-01–03,14,16,19
+API API-02,03,05,15
+TC6 U13,E01,E06
+Actual test implementation
+Execution result
+Evidence
+UC UC-14
+BR BR-04,08,13–14,19
+API API-06,10,12
+23
+
+--- Page 24 ---
+TC6 U14
+Actual test implementation
+Execution result
+Evidence
+UC UC-15
+BR BR-05–06,10,16,19
+API API-07,08
+TC6 U15,E01,E08
+Actual test implementation
+Execution result
+Evidence
+UC UC-16
+BR BR-05–07,10,14,16,19
+API API-07,09,16
+TC6 U16,E01,E06
+Actual test implementation
+Execution result
+Evidence
+U and E references abbreviate `TC6-U` and `TC6-E`. MA6-01 and MA6-02 provide manual UI, OpenAPI and architecture
+evidence alongside automated checks. For TC6-E08 record automated fresh-connection results and separately identify the
+documented harness or supervised manual API-restart evidence. The list below identifies at least one automated scenario
+that must exercise each API through the real HTTP pipeline.
+API contract Automated Actual HTTP test / result / evidence
+scenario(s)
+API-01 U01,U02
+API-02 U13
+API-03 U07,U12,U1
+3
+API-04 U12,E01
+API-05 U13,E01,E0
+6
+API-06 U14
+24
+
+--- Page 25 ---
+API-07 U08,U15,U1
+6
+API-08 U15,E01
+API-09 U16,E01,E0
+6
+API-10 U03,U14,E0
+2,E03,E05,E
+07,E08
+API-11 U06,E02–E
+05,E07
+API-12 U05,U14,E0
+8
+API-13 U03,U05,E0
+8
+API-14 U04,U09,E0
+3
+API-15 U07,U13
+API-16 U08,U16
+Test execution record
+Use Passed, Failed, Blocked, or Not Run. Passed means the actual test ran with its relevant assertions enabled and
+satisfied; do not infer it from code or a prior run. Add rows for all TC6 cases and both manual checks.
+Test Case ID
+Actual test implementation /
+manual method
+Expected result
+Observed result
+Execution status
+Defect reference
+Correction
+Retest result
+Evidence location
+Defect and regression evidence
+Field Student entry
+Defect ID and affected TC6 / UC
+/ BR / API
+25
+
+--- Page 26 ---
+Environment, deterministic data
+/ D, reproduction
+Expected vs observed; likely
+layer and diagnostic evidence
+Correction or reason
+unresolved; revision
+Targeted retest and broader
+regression results
+Fresh PostgreSQL readback /
+HTTP / UI / source evidence
+locations
+26

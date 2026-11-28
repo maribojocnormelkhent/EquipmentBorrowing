@@ -1,0 +1,12 @@
+Independent catalog HTTP 200; item count 7; OpenAPI path count 11
+Pre-stop PostgreSQL snapshot digest: cbbdc18d0f9867737d749aad7297cea6
+Post-restart HTTP 200; borrowing count 4; PostgreSQL snapshot digest: cbbdc18d0f9867737d749aad7297cea6
+Before: {"id":1,"equipmentCode":"EQ-001","name":"Camera","description":"Lab 6 description","isAvailable":false}
+Independent PUT HTTP 200 {"id":1,"equipmentCode":"EQ-001","name":"Camera","description":"External API update for Lab 6","isAvailable":false}
+Independent GET HTTP 200 {"id":1,"equipmentCode":"EQ-001","name":"Camera","description":"External API update for Lab 6","isAvailable":false}
+Fresh PostgreSQL camera row, equipment count and borrowing count:
+{"Id":1,"Identifier":"EQ-001","Name":"Camera","Description":"External API update for Lab 6","IsAvailable":false}
+7
+4
+OpenAPI paths deep equality against lab5-submitted: True
+OpenAPI components deep equality against lab5-submitted: True

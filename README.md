@@ -1,3 +1,7 @@
+# Lab 6 automated verification and regression
+
+See the [Lab 6 submission index](docs/lab6/README.md) for test setup, reproducible fixtures, execution results, traceability, manual acceptance, and revision references. Lab 6 continues the API-driven Campus Equipment Borrowing System from the authentic `lab5-submitted` revision. The earlier documentation follows for continuity.
+
 # Lab 5 setup
 
 See [Lab 5 API integration](docs/Lab5.md) for current API, PostgreSQL and desktop setup. The earlier Lab 4 notes follow for continuity.

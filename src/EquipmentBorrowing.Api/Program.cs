@@ -9,6 +9,10 @@ using EquipmentBorrowing.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+TimeProvider clock = TimeProvider.System;
+if (builder.Environment.IsEnvironment("Lab6") && builder.Configuration["Lab6:Date"] is { } date)
+    clock = new Lab6Clock(DateOnly.ParseExact(date, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture));
+builder.Services.AddSingleton(clock);
 var connection = builder.Configuration.GetConnectionString("EquipmentBorrowing");
 builder.Services.AddDbContext<EquipmentBorrowingDbContext>(options => options.UseNpgsql(connection));
 builder.Services.AddScoped<IUnitOfWork, EfUnitOfWork>();
@@ -71,6 +75,23 @@ app.UseStatusCodePages(async status =>
         _ => new ApiError("request_failed", "The server could not process the request.")
     });
 });
+if (app.Environment.IsEnvironment("Lab6") &&
+    app.Configuration.GetValue<int>("Lab6:BorrowingReadDelayMs") is > 0 and <= 12000)
+{
+    var delay = app.Configuration.GetValue<int>("Lab6:BorrowingReadDelayMs");
+    app.Use(async (context, next) =>
+    {
+        if (HttpMethods.IsGet(context.Request.Method) && context.Request.Path == "/api/v1/borrowings")
+            await Task.Delay(delay, context.RequestAborted);
+        await next(context);
+    });
+}
+
 app.MapOpenApi();
 ApiEndpoints.Map(app.MapGroup("/api/v1"));
 await app.RunAsync();
+sealed class Lab6Clock(DateOnly date) : TimeProvider
+{
+    public override TimeZoneInfo LocalTimeZone => TimeZoneInfo.Utc;
+    public override DateTimeOffset GetUtcNow() => new(date.ToDateTime(new TimeOnly(12, 0)), TimeSpan.Zero);
+}

@@ -1,0 +1,802 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="9c282d07-1e36-4905-9c07-aead68b7affa" name="admin@DESKTOP-AJ6J5GL 2026-11-28 14:01:04" runUser="DESKTOP-AJ6J5GL\admin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-28T14:01:04.0744998+08:00" queuing="2026-11-28T14:01:04.0745006+08:00" start="2026-11-28T14:01:01.1413567+08:00" finish="2026-11-28T14:04:43.0786477+08:00" />
+  <TestSettings name="default" id="d62aec5c-8227-4d3a-a620-45c380418f65">
+    <Deployment runDeploymentRoot="admin_DESKTOP-AJ6J5GL_2026-11-28_14_01_04" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="bb846cdc-3072-48f8-908d-b286c8033cb4" testId="747e0990-d7b2-a2f6-d729-1d4b037b9972" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U01_Catalog(empty: False)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.2386215" startTime="2026-11-28T14:04:20.1286487+08:00" endTime="2026-11-28T14:04:20.1286489+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb846cdc-3072-48f8-908d-b286c8033cb4" />
+    <UnitTestResult executionId="9e1079d4-0175-49fd-bf1c-ed5fa497367c" testId="0bd82b06-c3a8-a663-f23c-dfa20f54d3e9" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;foreign-key&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:02.7641950" startTime="2026-11-28T14:03:19.5298976+08:00" endTime="2026-11-28T14:03:19.5298979+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e1079d4-0175-49fd-bf1c-ed5fa497367c">
+      <Output>
+        <StdOut>PostgreSQL independently rejected foreign-key: SQLSTATE 23503, FK_Borrowings_Students_StudentId.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cb622e8e-b09f-485c-a222-e7fd87e5c862" testId="01164f6d-aa63-22af-2404-f57bc71bcf06" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;equipment-db&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1293635" startTime="2026-11-28T14:03:22.6599041+08:00" endTime="2026-11-28T14:03:22.6599044+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb622e8e-b09f-485c-a222-e7fd87e5c862">
+      <Output>
+        <StdOut>PostgreSQL independently rejected equipment-db: SQLSTATE 23505, UX_Equipment_Identifier.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9d6bd1fc-be02-4715-beaf-f354493b88a8" testId="5e04c4fb-0abe-31de-3d57-eece0edc2944" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;student-blank&quot;, status: 400)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.9582823" startTime="2026-11-28T14:02:06.6103238+08:00" endTime="2026-11-28T14:02:06.6103241+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d6bd1fc-be02-4715-beaf-f354493b88a8" />
+    <UnitTestResult executionId="d14a314d-5941-4548-93b6-9b025809dd3f" testId="f19ef74a-449d-8757-4544-a87a23fa2ea7" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;route&quot;, status: 404, code: &quot;not_found&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.0906982" startTime="2026-11-28T14:01:34.0641216+08:00" endTime="2026-11-28T14:01:34.0641218+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d14a314d-5941-4548-93b6-9b025809dd3f" />
+    <UnitTestResult executionId="bcf1c929-8cde-4c0d-9c1a-7f065ed3d2ff" testId="c2734116-6f5e-188f-567b-1694d3323cb1" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;equipment-create&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.5912162" startTime="2026-11-28T14:03:01.9101329+08:00" endTime="2026-11-28T14:03:01.9101331+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bcf1c929-8cde-4c0d-9c1a-7f065ed3d2ff" />
+    <UnitTestResult executionId="2784ca6b-a790-406d-b914-96c376c745bf" testId="367d6334-0bd3-b2ca-c714-0d7f104ffa7b" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;equipment-field&quot;, status: 400, code: &quot;invalid_request&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.0088483" startTime="2026-11-28T14:01:18.4222850+08:00" endTime="2026-11-28T14:01:18.4222854+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2784ca6b-a790-406d-b914-96c376c745bf" />
+    <UnitTestResult executionId="ac7992c3-bfcd-4aed-b10e-b8b7f76ff8dc" testId="465404b8-d490-2aa9-bda2-8a3f71d606b2" testName="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_Unavailable_Item_And_Changes_Nothing" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0039318" startTime="2026-11-28T14:01:04.0273740+08:00" endTime="2026-11-28T14:01:04.0273741+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac7992c3-bfcd-4aed-b10e-b8b7f76ff8dc" />
+    <UnitTestResult executionId="0c1b9aa9-65b6-4d89-ab96-35787ea5c721" testId="49ee1b13-80a0-e1bb-f3ba-2b572eb53716" testName="EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.Borrow_Fails_When_Equipment_Does_Not_Exist" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0005869" startTime="2026-11-28T14:01:04.0572589+08:00" endTime="2026-11-28T14:01:04.0572590+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0c1b9aa9-65b6-4d89-ab96-35787ea5c721" />
+    <UnitTestResult executionId="615f2ae8-79a6-4fde-8f5c-449ccc2fdd44" testId="82d149fe-5da6-269d-e65d-26eb1def78fd" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;status=Returned&quot;, expected: [3])" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.2286206" startTime="2026-11-28T14:02:30.6520324+08:00" endTime="2026-11-28T14:02:30.6520332+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="615f2ae8-79a6-4fde-8f5c-449ccc2fdd44" />
+    <UnitTestResult executionId="720927c9-9e40-4bf2-a5c4-756829490718" testId="8c420820-94df-b8b9-3485-ffd61a4cd3a1" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U13_UpdateStudent" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.5004796" startTime="2026-11-28T14:03:29.2678742+08:00" endTime="2026-11-28T14:03:29.2678745+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="720927c9-9e40-4bf2-a5c4-756829490718" />
+    <UnitTestResult executionId="e99b7d62-6540-40e5-b23b-f4df946bc9a8" testId="756bc4b7-f1d1-e320-1bb3-0e72cab07b62" testName="EquipmentBorrowing.Tests.ReturnEquipmentServiceTests.Return_Fails_When_Borrowing_Already_Returned" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0011230" startTime="2026-11-28T14:01:04.0571479+08:00" endTime="2026-11-28T14:01:04.0571480+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e99b7d62-6540-40e5-b23b-f4df946bc9a8" />
+    <UnitTestResult executionId="3b6231e2-dae1-48af-b71b-8aaf0eacb447" testId="4001e973-425d-6996-344e-886edea741c6" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U03_Single" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1774616" startTime="2026-11-28T14:03:35.6955734+08:00" endTime="2026-11-28T14:03:35.6955738+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b6231e2-dae1-48af-b71b-8aaf0eacb447" />
+    <UnitTestResult executionId="e6846c00-a864-46d7-9356-b318b61bd6c4" testId="5ea165de-8d02-a7db-842e-657d89c86ef3" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;duplicate-items&quot;, status: 400, code: &quot;invalid_request&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.0217410" startTime="2026-11-28T14:01:37.0863885+08:00" endTime="2026-11-28T14:01:37.0863891+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6846c00-a864-46d7-9356-b318b61bd6c4" />
+    <UnitTestResult executionId="2f5969b6-017d-4b09-9592-eb9d3765298e" testId="a8f546e2-dc9c-b1fe-f510-f6306ae070f3" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U02_Available(none: False)" computerName="DESKTOP-AJ6J5GL" duration="00:00:02.7743433" startTime="2026-11-28T14:03:38.4703187+08:00" endTime="2026-11-28T14:03:38.4703190+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f5969b6-017d-4b09-9592-eb9d3765298e" />
+    <UnitTestResult executionId="a3a005f1-dee8-4ad7-8603-d15b1087ebae" testId="ae89d4ea-d4cf-90af-94e2-31ca5b015372" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U06_Multi" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1684281" startTime="2026-11-28T14:03:44.4642745+08:00" endTime="2026-11-28T14:03:44.4642748+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a3a005f1-dee8-4ad7-8603-d15b1087ebae">
+      <Output>
+        <StdOut>HTTP 201; fresh PostgreSQL confirmed active IDs 5, 6 and both items unavailable.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b5231771-addf-4017-b01d-adfa759f8d01" testId="8fc8865a-2db3-814a-2a26-be5b2a6adb62" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(student: 3, batch: True, status: 409, total: 2)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.2090247" startTime="2026-11-28T14:03:53.3789481+08:00" endTime="2026-11-28T14:03:53.3789484+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b5231771-addf-4017-b01d-adfa759f8d01" />
+    <UnitTestResult executionId="35400f4d-705a-4047-a8c3-7ca3aaa2fcd9" testId="bf3b5107-4087-f8f8-cc93-78c789f92627" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;search=OjEc&quot;, expected: [3])" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.2892845" startTime="2026-11-28T14:02:24.3682252+08:00" endTime="2026-11-28T14:02:24.3682258+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="35400f4d-705a-4047-a8c3-7ca3aaa2fcd9" />
+    <UnitTestResult executionId="d3e6770b-4044-4ab0-8f02-8e4693154022" testId="8feed0a0-9921-2a82-abae-4df0557248da" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U08_ItemHistory" computerName="DESKTOP-AJ6J5GL" duration="00:00:04.0706831" startTime="2026-11-28T14:04:39.4949803+08:00" endTime="2026-11-28T14:04:39.4949807+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d3e6770b-4044-4ab0-8f02-8e4693154022" />
+    <UnitTestResult executionId="48edcceb-79f9-4a43-964d-b2b3364d529a" testId="64c8cc63-37eb-9c11-db1a-04fcc9965332" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;sort=expectedReturnDate&amp;direction=asc&quot;, expected: [1, 3, 4, 5])" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.4099564" startTime="2026-11-28T14:02:46.4562491+08:00" endTime="2026-11-28T14:02:46.4562494+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="48edcceb-79f9-4a43-964d-b2b3364d529a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+                                                        ↓ (pos 2)&#xD;
+Expected: ArraySelectIterator&lt;int, int&gt;          [2, 1, 4, 3]&#xD;
+Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [2, 1, 3, 4]&#xD;
+                                                        ↑ (pos 2)</Message>
+          <StackTrace>   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 212&#xD;
+   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 213&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b2f733f8-deb8-4cec-a95d-4ab93834f352" testId="03a49e52-ac94-a693-e26f-5389e5510856" testName="EquipmentBorrowing.Tests.Lab6Scenarios.Lab6_OpenApi_MatchesHttpContract" computerName="DESKTOP-AJ6J5GL" duration="00:00:02.8906459" startTime="2026-11-28T14:04:16.8900869+08:00" endTime="2026-11-28T14:04:16.8900871+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2f733f8-deb8-4cec-a95d-4ab93834f352">
+      <Output>
+        <ErrorInfo>
+          <Message>GET http://127.0.0.1:55519/openapi/v1.json: expected 200, got 500. {"code":"server_error","message":"The server could not complete the request. Refresh before retrying."}</Message>
+          <StackTrace>   at EquipmentBorrowing.Tests.Lab6Host.Read[T](HttpResponseMessage response, Int32 status) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Host.cs:line 150&#xD;
+   at EquipmentBorrowing.Tests.Lab6Host.Get[T](String uri) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Host.cs:line 144&#xD;
+   at EquipmentBorrowing.Tests.Lab6Scenarios.Lab6_OpenApi_MatchesHttpContract() in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Edges.cs:line 305&#xD;
+   at EquipmentBorrowing.Tests.Lab6Scenarios.Lab6_OpenApi_MatchesHttpContract() in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Edges.cs:line 319&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c40e5ce7-051b-4cbd-ba14-43984d807bd3" testId="161c57a5-dcff-712b-7a30-2ebe50aa88fc" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;sort=borrowedDate&amp;direction=asc&quot;, expected: [1, 3, 4, 5])" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.5835133" startTime="2026-11-28T14:02:50.0403664+08:00" endTime="2026-11-28T14:02:50.0403673+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c40e5ce7-051b-4cbd-ba14-43984d807bd3">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+                                                        ↓ (pos 2)&#xD;
+Expected: ArraySelectIterator&lt;int, int&gt;          [2, 1, 4, 3]&#xD;
+Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [2, 1, 3, 4]&#xD;
+                                                        ↑ (pos 2)</Message>
+          <StackTrace>   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 212&#xD;
+   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 213&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c6abef1d-bfe9-4c03-a770-f3174dcea0d7" testId="e2a66817-fdb1-aa4f-b756-c44c5c14b7b7" testName="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Succeeds_For_Two_Available_Items" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0011552" startTime="2026-11-28T14:01:04.0572164+08:00" endTime="2026-11-28T14:01:04.0572164+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c6abef1d-bfe9-4c03-a770-f3174dcea0d7" />
+    <UnitTestResult executionId="89fd8c0a-e5fc-490e-b4cb-3ef6c9fb2c77" testId="de4acb9e-b142-b409-b786-690200b3566f" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U04_Active" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1065370" startTime="2026-11-28T14:03:25.7669816+08:00" endTime="2026-11-28T14:03:25.7669819+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="89fd8c0a-e5fc-490e-b4cb-3ef6c9fb2c77" />
+    <UnitTestResult executionId="15ecf63b-334b-48cd-9347-ab4f8a371260" testId="6974bc68-7768-9ef7-7adc-b5e5e8687c33" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;missing&quot;, status: 404, code: &quot;not_found&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.3555055" startTime="2026-11-28T14:01:21.7782949+08:00" endTime="2026-11-28T14:01:21.7782953+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="15ecf63b-334b-48cd-9347-ab4f8a371260" />
+    <UnitTestResult executionId="cb2a421c-f32e-40ec-b764-2761627b06e4" testId="aeea1729-8db2-a717-750c-76e9410d367d" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;equipment-update&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.0700897" startTime="2026-11-28T14:03:04.9806811+08:00" endTime="2026-11-28T14:03:04.9806814+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb2a421c-f32e-40ec-b764-2761627b06e4" />
+    <UnitTestResult executionId="acbf61b9-4941-4b95-82e9-a331c35da951" testId="0fd3f0e4-3926-a17c-fdd0-fe09aa57d6cd" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U15_RegisterEquipment" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.8507008" startTime="2026-11-28T14:04:27.8913699+08:00" endTime="2026-11-28T14:04:27.8913704+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="acbf61b9-4941-4b95-82e9-a331c35da951" />
+    <UnitTestResult executionId="3357362b-f1ee-4204-b075-90842136d410" testId="d7edb315-3b93-c438-59a2-e5f2e22e79c0" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;equipment-duplicate&quot;, status: 409)" computerName="DESKTOP-AJ6J5GL" duration="00:00:04.2575533" startTime="2026-11-28T14:02:02.6516251+08:00" endTime="2026-11-28T14:02:02.6516256+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3357362b-f1ee-4204-b075-90842136d410" />
+    <UnitTestResult executionId="ec749961-6550-410a-8c26-2b8f9b7c571b" testId="df592f2a-441c-fa1c-64a5-a8a85af71e50" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;sort=expectedReturnDate&amp;direction=desc&quot;, expected: [3, 4, 5, 1])" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1052331" startTime="2026-11-28T14:02:36.9082410+08:00" endTime="2026-11-28T14:02:36.9082414+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec749961-6550-410a-8c26-2b8f9b7c571b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+                                                     ↓ (pos 1)&#xD;
+Expected: ArraySelectIterator&lt;int, int&gt;          [1, 4, 3, 2]&#xD;
+Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [1, 3, 4, 2]&#xD;
+                                                     ↑ (pos 1)</Message>
+          <StackTrace>   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 212&#xD;
+   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 213&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5873d533-0a00-4a13-9a4a-2b8f70348e6d" testId="4197c5c1-c407-dc9a-13f7-b27155864527" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;date&quot;, status: 400, code: &quot;invalid_request&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1590678" startTime="2026-11-28T14:01:24.9378013+08:00" endTime="2026-11-28T14:01:24.9378016+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5873d533-0a00-4a13-9a4a-2b8f70348e6d" />
+    <UnitTestResult executionId="4c4e5a92-1ac5-4fbc-a176-9ae1d44cf536" testId="31bcbf13-01cd-0800-12cb-9eddaaa24ba3" testName="EquipmentBorrowing.Tests.ReturnEquipmentServiceTests.Return_Fails_When_Borrowing_Does_Not_Exist" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.1697091" startTime="2026-11-28T14:01:04.0273236+08:00" endTime="2026-11-28T14:01:04.0273237+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4c4e5a92-1ac5-4fbc-a176-9ae1d44cf536" />
+    <UnitTestResult executionId="b5d2fe0c-9112-4e78-a708-c67381781c2f" testId="ade8225e-0007-7b2d-3378-b69cf9df8290" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(student: 1, batch: True, status: 201, total: 3)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1570866" startTime="2026-11-28T14:03:59.6896798+08:00" endTime="2026-11-28T14:03:59.6896801+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b5d2fe0c-9112-4e78-a708-c67381781c2f">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: 3&#xD;
+Actual:   4</Message>
+          <StackTrace>   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(Int32 student, Boolean batch, Int32 status, Int32 total) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Edges.cs:line 85&#xD;
+   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(Int32 student, Boolean batch, Int32 status, Int32 total) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Edges.cs:line 87&#xD;
+   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(Int32 student, Boolean batch, Int32 status, Int32 total) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Edges.cs:line 87&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="17684e47-05a3-47a3-9cfd-e2ac8319966e" testId="7b74725c-fce1-f857-e85c-762f1d22a24c" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;student-field&quot;, status: 400, code: &quot;invalid_request&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:02.8546219" startTime="2026-11-28T14:01:30.9729295+08:00" endTime="2026-11-28T14:01:30.9729300+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="17684e47-05a3-47a3-9cfd-e2ac8319966e" />
+    <UnitTestResult executionId="ac0689ba-09bd-4c50-9a0d-6798b5e1d2b2" testId="6efd83ed-df26-83a7-3f0a-b7a58be6700b" testName="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Succeeds_Exactly_At_The_Limit" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0201881" startTime="2026-11-28T14:01:04.0570276+08:00" endTime="2026-11-28T14:01:04.0570276+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac0689ba-09bd-4c50-9a0d-6798b5e1d2b2" />
+    <UnitTestResult executionId="929014a3-860d-4876-b4bf-07e4dd5eb48a" testId="b6612899-8308-9768-efdd-f012d103cb9b" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;equipment-clear&quot;, status: 200)" computerName="DESKTOP-AJ6J5GL" duration="00:00:04.5312549" startTime="2026-11-28T14:01:45.7950055+08:00" endTime="2026-11-28T14:01:45.7950059+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="929014a3-860d-4876-b4bf-07e4dd5eb48a" />
+    <UnitTestResult executionId="4898c65c-c425-4463-b3cd-efe906d60972" testId="d912fac7-faf2-5abd-be54-1787f4b7ba14" testName="EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.Borrow_Succeeds_When_Student_And_Equipment_Are_Valid" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.1932530" startTime="2026-11-28T14:01:04.0566100+08:00" endTime="2026-11-28T14:01:04.0566100+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4898c65c-c425-4463-b3cd-efe906d60972" />
+    <UnitTestResult executionId="97f5017e-d873-4546-9263-b1fb79c3c78c" testId="00be7c4e-8a88-75f4-a633-92bde25be283" testName="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_Fewer_Than_Two_Items" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.1621640" startTime="2026-11-28T14:01:04.0210358+08:00" endTime="2026-11-28T14:01:04.0210947+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="97f5017e-d873-4546-9263-b1fb79c3c78c" />
+    <UnitTestResult executionId="144e7d57-25fa-49ba-9df5-e47dc769b3c1" testId="a1f0755e-05ae-873d-ca70-7c5662e93565" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U14_Eligibility" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.6735350" startTime="2026-11-28T14:04:06.5545788+08:00" endTime="2026-11-28T14:04:06.5545791+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="144e7d57-25fa-49ba-9df5-e47dc769b3c1" />
+    <UnitTestResult executionId="54478b71-f4bc-432e-8e24-bbef8b93a743" testId="d0dc7af4-e4f1-9862-5493-1bddccee84ae" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U12_RegisterStudent" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.4775863" startTime="2026-11-28T14:04:42.9731540+08:00" endTime="2026-11-28T14:04:42.9731546+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="54478b71-f4bc-432e-8e24-bbef8b93a743" />
+    <UnitTestResult executionId="69e9c072-c1f1-4de5-af6b-f25bbd9d9759" testId="f4dd5102-17b0-377c-5830-3ba5b827e718" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E07a_Unreachable" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0032845" startTime="2026-11-28T14:03:50.1694307+08:00" endTime="2026-11-28T14:03:50.1694309+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="69e9c072-c1f1-4de5-af6b-f25bbd9d9759">
+      <Output>
+        <StdOut>Controlled connection refusal; no response or HTTP status; one send attempt.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="931ce18d-d80f-49c2-b16c-f67142ae8da7" testId="62ef7830-978c-5d45-fc23-d6ce94dcacbc" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;student-duplicate&quot;, status: 409)" computerName="DESKTOP-AJ6J5GL" duration="00:00:04.1945635" startTime="2026-11-28T14:02:10.8055055+08:00" endTime="2026-11-28T14:02:10.8055061+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="931ce18d-d80f-49c2-b16c-f67142ae8da7" />
+    <UnitTestResult executionId="b3c879c1-93f9-4d2c-8a9f-731b63943fa2" testId="666d3386-b457-9bb2-6bc9-5abf089641f6" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E07b_Reachable500" computerName="DESKTOP-AJ6J5GL" duration="00:00:04.0660013" startTime="2026-11-28T14:02:14.8721657+08:00" endTime="2026-11-28T14:02:14.8721660+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b3c879c1-93f9-4d2c-8a9f-731b63943fa2">
+      <Output>
+        <StdOut>HTTP 500: The server could not complete the request. Refresh before retrying. Fresh PostgreSQL snapshot unchanged.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="aa05e273-69a8-4aec-8e38-e3b1a3ba4153" testId="e6ed4f07-a90a-2928-b9b2-c2744ea8a9bf" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;due-date&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:02.9965179" startTime="2026-11-28T14:03:10.9581880+08:00" endTime="2026-11-28T14:03:10.9581883+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa05e273-69a8-4aec-8e38-e3b1a3ba4153">
+      <Output>
+        <StdOut>PostgreSQL independently rejected due-date: SQLSTATE 23514, CK_Borrowings_ExpectedAfterBorrowed.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cceb3654-035e-4ed8-a460-fbaaccca14ce" testId="8b2bce40-df1f-a6c0-e0fd-bd36c489a374" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;verb&quot;, status: 405, code: &quot;method_not_allowed&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1159773" startTime="2026-11-28T14:01:15.4129615+08:00" endTime="2026-11-28T14:01:15.4129623+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cceb3654-035e-4ed8-a460-fbaaccca14ce" />
+    <UnitTestResult executionId="e45823cd-8609-4ce1-9811-3c88d88e68a0" testId="2e473f0e-83f3-5bd7-f6e3-10c8fb588a97" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(student: 3, batch: False, status: 201, total: 3)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1513601" startTime="2026-11-28T14:03:56.5307268+08:00" endTime="2026-11-28T14:03:56.5307272+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e45823cd-8609-4ce1-9811-3c88d88e68a0" />
+    <UnitTestResult executionId="fa55a42c-8fc6-49ce-9126-8ca7a78cdb5f" testId="e1b6718f-c580-358a-726f-4820e737e58a" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;student-db&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:02.9799956" startTime="2026-11-28T14:03:07.9612169+08:00" endTime="2026-11-28T14:03:07.9612172+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa55a42c-8fc6-49ce-9126-8ca7a78cdb5f">
+      <Output>
+        <StdOut>PostgreSQL independently rejected student-db: SQLSTATE 23505, UX_Students_StudentNumber.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f085222d-53e0-4fac-9370-cf7aa9b10c7b" testId="66831065-f114-df28-b899-02483ddd1bbf" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U05_Return" computerName="DESKTOP-AJ6J5GL" duration="00:00:04.1749197" startTime="2026-11-28T14:01:41.2632414+08:00" endTime="2026-11-28T14:01:41.2632419+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f085222d-53e0-4fac-9370-cf7aa9b10c7b" />
+    <UnitTestResult executionId="da727479-22cb-4c48-a74b-743ee83c07d3" testId="4b44ba25-3c1e-6fa8-c9cb-3eecc0a9dfcd" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U16_UpdateEquipment" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1914481" startTime="2026-11-28T14:04:02.8805395+08:00" endTime="2026-11-28T14:04:02.8805398+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="da727479-22cb-4c48-a74b-743ee83c07d3" />
+    <UnitTestResult executionId="6282283b-b46d-410b-8925-3cfcd3ce8052" testId="d296dfcc-35ce-6c49-3899-4ea3bdb79119" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;equipment-blank&quot;, status: 400)" computerName="DESKTOP-AJ6J5GL" duration="00:00:04.2183143" startTime="2026-11-28T14:01:54.1010393+08:00" endTime="2026-11-28T14:01:54.1010396+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6282283b-b46d-410b-8925-3cfcd3ce8052" />
+    <UnitTestResult executionId="1186ce42-b58b-402e-995d-1010f509fc8f" testId="675ab45d-cfa1-49d9-8498-ad1bff897bcf" testName="EquipmentBorrowing.Tests.ReturnEquipmentServiceTests.Return_Succeeds_When_Borrowing_Is_Active" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0251960" startTime="2026-11-28T14:01:04.0569764+08:00" endTime="2026-11-28T14:01:04.0569764+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1186ce42-b58b-402e-995d-1010f509fc8f" />
+    <UnitTestResult executionId="21614813-08ba-4ee0-9963-2752ad498e4b" testId="6526cd64-b74a-2411-f24a-a1b3d218d8d2" testName="EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.Borrow_Fails_When_Equipment_Is_Unavailable" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0008085" startTime="2026-11-28T14:01:04.0571714+08:00" endTime="2026-11-28T14:01:04.0571714+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="21614813-08ba-4ee0-9963-2752ad498e4b" />
+    <UnitTestResult executionId="1ab7bf01-361e-4c3a-84f5-905892a1ff34" testId="0d2092a1-aa30-65f8-4147-0d7bf480bd90" testName="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_Return_Date_That_Is_Not_After_Today" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0023618" startTime="2026-11-28T14:01:04.0266713+08:00" endTime="2026-11-28T14:01:04.0266713+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1ab7bf01-361e-4c3a-84f5-905892a1ff34" />
+    <UnitTestResult executionId="f3be99c8-a3ab-43ee-bcc5-caf195397362" testId="f9979a97-06d9-eeed-1cb9-50d5d1b82093" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;search=aDa&amp;status=Active&amp;sort=expectedReturnDate&amp;d&quot;···, expected: [1])" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1487737" startTime="2026-11-28T14:02:33.8014015+08:00" endTime="2026-11-28T14:02:33.8014020+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f3be99c8-a3ab-43ee-bcc5-caf195397362" />
+    <UnitTestResult executionId="b48afc7c-8321-413d-b7c1-f3ba35536273" testId="9fdb5e9f-cf80-38a3-e085-9be575233c51" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E07c_LostAcknowledgement" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.2491798" startTime="2026-11-28T14:03:32.5175778+08:00" endTime="2026-11-28T14:03:32.5175781+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b48afc7c-8321-413d-b7c1-f3ba35536273">
+      <Output>
+        <StdOut>Real HTTP 201 suppressed by transport double; client reported unknown outcome after one send; independent PostgreSQL confirmed both records and states.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9a0207d1-b9b3-44c0-8cb6-9ca43db21e92" testId="f630309f-87e9-7894-0629-6744e8ee204a" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;sort=borrowedDate&amp;direction=desc&quot;, expected: [4, 5, 3, 1])" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.0534633" startTime="2026-11-28T14:02:27.4235871+08:00" endTime="2026-11-28T14:02:27.4235875+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9a0207d1-b9b3-44c0-8cb6-9ca43db21e92">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+                                                  ↓ (pos 0)&#xD;
+Expected: ArraySelectIterator&lt;int, int&gt;          [4, 3, 1, 2]&#xD;
+Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [3, 4, 1, 2]&#xD;
+                                                  ↑ (pos 0)</Message>
+          <StackTrace>   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 212&#xD;
+   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 213&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7b5f3d42-3776-4af9-8448-0357af484038" testId="7654f055-3791-dbe6-cf55-0b5b3feafeaf" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;status=Active&quot;, expected: [1, 4, 5])" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.0637415" startTime="2026-11-28T14:02:21.0792143+08:00" endTime="2026-11-28T14:02:21.0792146+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7b5f3d42-3776-4af9-8448-0357af484038">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+                                                     ↓ (pos 1)&#xD;
+Expected: ArraySelectIterator&lt;int, int&gt;          [2, 4, 3]&#xD;
+Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [2, 3, 4]&#xD;
+                                                     ↑ (pos 1)</Message>
+          <StackTrace>   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 212&#xD;
+   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 213&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e006a25b-3a34-4bdc-9e7b-46660598a4fe" testId="3850bfa0-6f01-0236-89ae-c61c43a184bf" testName="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_When_Limit_Would_Be_Exceeded" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0008741" startTime="2026-11-28T14:01:04.0280286+08:00" endTime="2026-11-28T14:01:04.0280288+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e006a25b-3a34-4bdc-9e7b-46660598a4fe" />
+    <UnitTestResult executionId="0956c83a-2569-4d7f-b340-f0429b079a92" testId="36516978-b919-814f-7071-100f1b8df3cf" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;conflict&quot;, status: 409, code: &quot;conflict&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1795454" startTime="2026-11-28T14:01:28.1178184+08:00" endTime="2026-11-28T14:01:28.1178187+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0956c83a-2569-4d7f-b340-f0429b079a92" />
+    <UnitTestResult executionId="a5697c7b-d4dd-4d23-90f5-9c4d8d6f5349" testId="044705ac-0f00-0a0d-4a19-66613f9ab566" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E08_PersistenceAcrossActualRestart" computerName="DESKTOP-AJ6J5GL" duration="00:00:05.7012746" startTime="2026-11-28T14:03:50.1660763+08:00" endTime="2026-11-28T14:03:50.1660766+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a5697c7b-d4dd-4d23-90f5-9c4d8d6f5349">
+      <Output>
+        <StdOut>Stopped API PID 26424, started PID 23716; all three GETs returned 200; fresh PostgreSQL matched returned loan 5 and original snapshot.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1bb39645-021e-4133-9ba7-c19179f186ad" testId="89b9bdbe-b08e-3f79-668b-3ff828ad3189" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;student-create&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:02.9278426" startTime="2026-11-28T14:03:13.8864958+08:00" endTime="2026-11-28T14:03:13.8864960+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1bb39645-021e-4133-9ba7-c19179f186ad" />
+    <UnitTestResult executionId="ec7a7677-a9d4-444d-96ca-35ebf95ac58e" testId="0d6eb3ff-0dba-876d-429c-c8baea0541df" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;equipment-protected&quot;, status: 400)" computerName="DESKTOP-AJ6J5GL" duration="00:00:04.0866493" startTime="2026-11-28T14:01:49.8821738+08:00" endTime="2026-11-28T14:01:49.8821741+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec7a7677-a9d4-444d-96ca-35ebf95ac58e" />
+    <UnitTestResult executionId="4409ad7b-f90e-4ea6-8436-a13b338a2ef2" testId="c44fee29-88c0-d802-ba69-704dc1ba9a80" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;student-update&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:02.8783100" startTime="2026-11-28T14:03:16.7652387+08:00" endTime="2026-11-28T14:03:16.7652390+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4409ad7b-f90e-4ea6-8436-a13b338a2ef2" />
+    <UnitTestResult executionId="62cafc3d-6ef6-4a3b-8778-160a542717f4" testId="a4c83984-5524-c26f-17d0-b3185ba6c4cb" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;status=All&quot;, expected: [1, 3, 4, 5])" computerName="DESKTOP-AJ6J5GL" duration="00:00:02.9852651" startTime="2026-11-28T14:02:43.0454730+08:00" endTime="2026-11-28T14:02:43.0454732+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62cafc3d-6ef6-4a3b-8778-160a542717f4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+                                                        ↓ (pos 2)&#xD;
+Expected: ArraySelectIterator&lt;int, int&gt;          [2, 1, 4, 3]&#xD;
+Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [2, 1, 3, 4]&#xD;
+                                                        ↑ (pos 2)</Message>
+          <StackTrace>   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 212&#xD;
+   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 213&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6c65deae-44cd-473b-9cdf-16070359f8e7" testId="d261784c-289b-0899-bfe1-2d52174bdc96" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;search=t-30&quot;, expected: [4, 5])" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1298128" startTime="2026-11-28T14:02:18.0221047+08:00" endTime="2026-11-28T14:02:18.0221051+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6c65deae-44cd-473b-9cdf-16070359f8e7">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+                                                  ↓ (pos 0)&#xD;
+Expected: ArraySelectIterator&lt;int, int&gt;          [4, 3]&#xD;
+Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [3, 4]&#xD;
+                                                  ↑ (pos 0)</Message>
+          <StackTrace>   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 212&#xD;
+   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 213&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="82c86d88-0efe-4409-bcae-6dbe785996bd" testId="ba31ba88-d7c6-c4ba-d3bb-758d6129d6a5" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;search=nomatch&quot;, expected: [])" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1503221" startTime="2026-11-28T14:02:40.0587548+08:00" endTime="2026-11-28T14:02:40.0587552+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="82c86d88-0efe-4409-bcae-6dbe785996bd" />
+    <UnitTestResult executionId="b912b67a-a000-47e0-8901-e92aed4e3698" testId="f81a5999-1466-d047-b1ca-14d2d40076ab" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;malformed&quot;, status: 400, code: &quot;invalid_request&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:05.3340064" startTime="2026-11-28T14:01:09.1931582+08:00" endTime="2026-11-28T14:01:09.1931594+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b912b67a-a000-47e0-8901-e92aed4e3698" />
+    <UnitTestResult executionId="aaf21643-4afe-4752-8e3d-5417f77d4ee7" testId="ec439e69-d0de-9f13-de63-b5c2410065ba" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U01_Catalog(empty: True)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.9109574" startTime="2026-11-28T14:04:24.0402047+08:00" endTime="2026-11-28T14:04:24.0402050+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aaf21643-4afe-4752-8e3d-5417f77d4ee7" />
+    <UnitTestResult executionId="a0a6a0f0-b0ac-461a-9edd-27510629b8d1" testId="edcd41f7-5dba-50d9-fdb1-4704b6c64e19" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;filter&quot;, status: 400, code: &quot;invalid_request&quot;)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.1018251" startTime="2026-11-28T14:01:12.2963319+08:00" endTime="2026-11-28T14:01:12.2963324+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a0a6a0f0-b0ac-461a-9edd-27510629b8d1" />
+    <UnitTestResult executionId="5a2e57cf-2cd9-4c6d-9aba-fa5ee4089f3e" testId="ade3938c-c4ff-4832-035a-9713eed44505" testName="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_Missing_Item_And_Changes_Nothing" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0008540" startTime="2026-11-28T14:01:04.0572799+08:00" endTime="2026-11-28T14:01:04.0572799+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5a2e57cf-2cd9-4c6d-9aba-fa5ee4089f3e" />
+    <UnitTestResult executionId="45bd214a-79ed-44e2-a772-d5ac4b26333f" testId="3d30ceb6-21f7-ba0e-c47f-bc204e903483" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U02_Available(none: True)" computerName="DESKTOP-AJ6J5GL" duration="00:00:02.8246111" startTime="2026-11-28T14:03:41.2952857+08:00" endTime="2026-11-28T14:03:41.2952860+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="45bd214a-79ed-44e2-a772-d5ac4b26333f" />
+    <UnitTestResult executionId="bcfea6f5-02ea-4c5c-b60b-116247e65b69" testId="19491f66-b787-6155-01dd-f1f1d18607dc" testName="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_Duplicate_Items_And_Changes_Nothing" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0006643" startTime="2026-11-28T14:01:04.0294362+08:00" endTime="2026-11-28T14:01:04.0294363+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bcfea6f5-02ea-4c5c-b60b-116247e65b69" />
+    <UnitTestResult executionId="fc97594c-d836-4688-aba8-f3e04e6e18ce" testId="dfb9370b-e84f-60cb-cf66-a0591672f158" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;student-clear&quot;, status: 200)" computerName="DESKTOP-AJ6J5GL" duration="00:00:04.2920100" startTime="2026-11-28T14:01:58.3935518+08:00" endTime="2026-11-28T14:01:58.3935523+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fc97594c-d836-4688-aba8-f3e04e6e18ce" />
+    <UnitTestResult executionId="7e1f6e3c-fb30-4432-8c7a-5214abbcfe23" testId="8599196d-071f-bc14-eed7-4fefd18c0212" testName="EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.Borrow_Fails_When_Student_Is_Not_Allowed_To_Borrow" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0007815" startTime="2026-11-28T14:01:04.0570733+08:00" endTime="2026-11-28T14:01:04.0570733+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e1f6e3c-fb30-4432-8c7a-5214abbcfe23" />
+    <UnitTestResult executionId="d76f47df-9e65-4c71-8826-13da3fd6e557" testId="a473333f-e32e-3556-8a8f-687103b3c9fb" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;&quot;, expected: [])" computerName="DESKTOP-AJ6J5GL" duration="00:00:04.4724799" startTime="2026-11-28T14:02:54.5147823+08:00" endTime="2026-11-28T14:02:54.5147826+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d76f47df-9e65-4c71-8826-13da3fd6e557">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Collections differ&#xD;
+                                                        ↓ (pos 2)&#xD;
+Expected: ArraySelectIterator&lt;int, int&gt;          [2, 1, 4, 3]&#xD;
+Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [2, 1, 3, 4]&#xD;
+                                                        ↑ (pos 2)</Message>
+          <StackTrace>   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 212&#xD;
+   at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected) in C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs:line 213&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="476daaaa-d58b-4160-93e6-1dcac64902d8" testId="0c39006e-98ea-b57e-f6f8-11e0820885f4" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E05_StaleAndActiveIndex(batch: False)" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.3454692" startTime="2026-11-28T14:04:09.9007053+08:00" endTime="2026-11-28T14:04:09.9007057+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="476daaaa-d58b-4160-93e6-1dcac64902d8">
+      <Output>
+        <StdOut>HTTP 201 then 409; fresh active count 1; SQLSTATE 23505 indexed conflict; E6 available.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="09317735-a20e-4d4a-9827-aa31506762d9" testId="5e06242c-ae24-b234-40e5-c281e3bdebde" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E05_StaleAndActiveIndex(batch: True)" computerName="DESKTOP-AJ6J5GL" duration="00:00:04.0966107" startTime="2026-11-28T14:04:13.9978228+08:00" endTime="2026-11-28T14:04:13.9978231+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="09317735-a20e-4d4a-9827-aa31506762d9">
+      <Output>
+        <StdOut>HTTP 201 then 409; fresh active count 1; SQLSTATE 23505 indexed conflict; E6 available.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6a6029b9-00cb-4c14-ba9b-105fa171bb9c" testId="5ad9f026-c191-e204-d5b8-8b069a6ce71f" testName="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_Ineligible_Student" computerName="DESKTOP-AJ6J5GL" duration="00:00:00.0006185" startTime="2026-11-28T14:01:04.0287319+08:00" endTime="2026-11-28T14:01:04.0287320+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6a6029b9-00cb-4c14-ba9b-105fa171bb9c" />
+    <UnitTestResult executionId="79a4efd3-3f87-449a-82c2-b16dd419bd86" testId="8b9570ca-1f7a-ca17-e771-d6aec1d5d8ba" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;search=cRu&quot;, expected: [1, 3])" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.8039808" startTime="2026-11-28T14:02:58.3183831+08:00" endTime="2026-11-28T14:02:58.3183836+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="79a4efd3-3f87-449a-82c2-b16dd419bd86" />
+    <UnitTestResult executionId="a43f6111-6976-4f4e-84b4-f1e7627b158e" testId="677d9efa-c8d5-13de-b712-5f656c1cb48b" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U07_StudentHistory" computerName="DESKTOP-AJ6J5GL" duration="00:00:03.4345322" startTime="2026-11-28T14:04:31.3262608+08:00" endTime="2026-11-28T14:04:31.3262611+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a43f6111-6976-4f4e-84b4-f1e7627b158e" />
+    <UnitTestResult executionId="e07c8419-d220-48f7-b64d-b44c25b5fdc1" testId="65b1dcf8-2e91-c223-3fcf-fbe0f3dd858d" testName="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E04_Rollback" computerName="DESKTOP-AJ6J5GL" duration="00:00:04.0965082" startTime="2026-11-28T14:04:35.4238759+08:00" endTime="2026-11-28T14:04:35.4238761+08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e07c8419-d220-48f7-b64d-b44c25b5fdc1">
+      <Output>
+        <StdOut>HTTP 500 server_error; AFTER INSERT probe advanced once; independent fresh snapshots were identical.</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;equipment-duplicate&quot;, status: 409)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="d7edb315-3b93-c438-59a2-e5f2e22e79c0">
+      <Execution id="3357362b-f1ee-4204-b075-90842136d410" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E06_ProtectedFields" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;filter&quot;, status: 400, code: &quot;invalid_request&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="edcd41f7-5dba-50d9-fdb1-4704b6c64e19">
+      <Execution id="a0a6a0f0-b0ac-461a-9edd-27510629b8d1" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E03_Protocol" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U13_UpdateStudent" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="8c420820-94df-b8b9-3485-ffd61a4cd3a1">
+      <Execution id="720927c9-9e40-4bf2-a5c4-756829490718" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U13_UpdateStudent" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;equipment-update&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="aeea1729-8db2-a717-750c-76e9410d367d">
+      <Execution id="cb2a421c-f32e-40ec-b764-2761627b06e4" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E01_Constraints" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;status=Active&quot;, expected: [1, 4, 5])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="7654f055-3791-dbe6-cf55-0b5b3feafeaf">
+      <Execution id="7b5f3d42-3776-4af9-8448-0357af484038" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U12_RegisterStudent" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="d0dc7af4-e4f1-9862-5493-1bddccee84ae">
+      <Execution id="54478b71-f4bc-432e-8e24-bbef8b93a743" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U12_RegisterStudent" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;student-create&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="89b9bdbe-b08e-3f79-668b-3ff828ad3189">
+      <Execution id="1bb39645-021e-4133-9ba7-c19179f186ad" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E01_Constraints" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;foreign-key&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="0bd82b06-c3a8-a663-f23c-dfa20f54d3e9">
+      <Execution id="9e1079d4-0175-49fd-bf1c-ed5fa497367c" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E01_Constraints" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E04_Rollback" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="65b1dcf8-2e91-c223-3fcf-fbe0f3dd858d">
+      <Execution id="e07c8419-d220-48f7-b64d-b44c25b5fdc1" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E04_Rollback" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U08_ItemHistory" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="8feed0a0-9921-2a82-abae-4df0557248da">
+      <Execution id="d3e6770b-4044-4ab0-8f02-8e4693154022" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U08_ItemHistory" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Succeeds_For_Two_Available_Items" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="e2a66817-fdb1-aa4f-b756-c44c5c14b7b7">
+      <Execution id="c6abef1d-bfe9-4c03-a770-f3174dcea0d7" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests" name="CheckOut_Succeeds_For_Two_Available_Items" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U07_StudentHistory" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="677d9efa-c8d5-13de-b712-5f656c1cb48b">
+      <Execution id="a43f6111-6976-4f4e-84b4-f1e7627b158e" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U07_StudentHistory" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.ReturnEquipmentServiceTests.Return_Fails_When_Borrowing_Already_Returned" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="756bc4b7-f1d1-e320-1bb3-0e72cab07b62">
+      <Execution id="e99b7d62-6540-40e5-b23b-f4df946bc9a8" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.ReturnEquipmentServiceTests" name="Return_Fails_When_Borrowing_Already_Returned" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_Duplicate_Items_And_Changes_Nothing" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="19491f66-b787-6155-01dd-f1f1d18607dc">
+      <Execution id="bcfea6f5-02ea-4c5c-b60b-116247e65b69" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests" name="CheckOut_Rejects_Duplicate_Items_And_Changes_Nothing" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;route&quot;, status: 404, code: &quot;not_found&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="f19ef74a-449d-8757-4544-a87a23fa2ea7">
+      <Execution id="d14a314d-5941-4548-93b6-9b025809dd3f" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E03_Protocol" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;sort=borrowedDate&amp;direction=desc&quot;, expected: [4, 5, 3, 1])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="f630309f-87e9-7894-0629-6744e8ee204a">
+      <Execution id="9a0207d1-b9b3-44c0-8cb6-9ca43db21e92" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;search=nomatch&quot;, expected: [])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="ba31ba88-d7c6-c4ba-d3bb-758d6129d6a5">
+      <Execution id="82c86d88-0efe-4409-bcae-6dbe785996bd" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;student-duplicate&quot;, status: 409)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="62ef7830-978c-5d45-fc23-d6ce94dcacbc">
+      <Execution id="931ce18d-d80f-49c2-b16c-f67142ae8da7" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E06_ProtectedFields" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E05_StaleAndActiveIndex(batch: False)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="0c39006e-98ea-b57e-f6f8-11e0820885f4">
+      <Execution id="476daaaa-d58b-4160-93e6-1dcac64902d8" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E05_StaleAndActiveIndex" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U15_RegisterEquipment" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="0fd3f0e4-3926-a17c-fdd0-fe09aa57d6cd">
+      <Execution id="acbf61b9-4941-4b95-82e9-a331c35da951" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U15_RegisterEquipment" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;verb&quot;, status: 405, code: &quot;method_not_allowed&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="8b2bce40-df1f-a6c0-e0fd-bd36c489a374">
+      <Execution id="cceb3654-035e-4ed8-a460-fbaaccca14ce" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E03_Protocol" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E07c_LostAcknowledgement" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="9fdb5e9f-cf80-38a3-e085-9be575233c51">
+      <Execution id="b48afc7c-8321-413d-b7c1-f3ba35536273" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E07c_LostAcknowledgement" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.Borrow_Fails_When_Equipment_Is_Unavailable" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="6526cd64-b74a-2411-f24a-a1b3d218d8d2">
+      <Execution id="21614813-08ba-4ee0-9963-2752ad498e4b" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.BorrowEquipmentServiceTests" name="Borrow_Fails_When_Equipment_Is_Unavailable" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U14_Eligibility" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="a1f0755e-05ae-873d-ca70-7c5662e93565">
+      <Execution id="144e7d57-25fa-49ba-9df5-e47dc769b3c1" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U14_Eligibility" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;missing&quot;, status: 404, code: &quot;not_found&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="6974bc68-7768-9ef7-7adc-b5e5e8687c33">
+      <Execution id="15ecf63b-334b-48cd-9347-ab4f8a371260" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E03_Protocol" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E05_StaleAndActiveIndex(batch: True)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="5e06242c-ae24-b234-40e5-c281e3bdebde">
+      <Execution id="09317735-a20e-4d4a-9827-aa31506762d9" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E05_StaleAndActiveIndex" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;student-blank&quot;, status: 400)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="5e04c4fb-0abe-31de-3d57-eece0edc2944">
+      <Execution id="9d6bd1fc-be02-4715-beaf-f354493b88a8" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E06_ProtectedFields" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.Borrow_Succeeds_When_Student_And_Equipment_Are_Valid" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="d912fac7-faf2-5abd-be54-1787f4b7ba14">
+      <Execution id="4898c65c-c425-4463-b3cd-efe906d60972" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.BorrowEquipmentServiceTests" name="Borrow_Succeeds_When_Student_And_Equipment_Are_Valid" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;equipment-db&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="01164f6d-aa63-22af-2404-f57bc71bcf06">
+      <Execution id="cb622e8e-b09f-485c-a222-e7fd87e5c862" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E01_Constraints" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U06_Multi" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="ae89d4ea-d4cf-90af-94e2-31ca5b015372">
+      <Execution id="a3a005f1-dee8-4ad7-8603-d15b1087ebae" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U06_Multi" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;student-clear&quot;, status: 200)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="dfb9370b-e84f-60cb-cf66-a0591672f158">
+      <Execution id="fc97594c-d836-4688-aba8-f3e04e6e18ce" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E06_ProtectedFields" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U05_Return" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="66831065-f114-df28-b899-02483ddd1bbf">
+      <Execution id="f085222d-53e0-4fac-9370-cf7aa9b10c7b" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U05_Return" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U01_Catalog(empty: False)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="747e0990-d7b2-a2f6-d729-1d4b037b9972">
+      <Execution id="bb846cdc-3072-48f8-908d-b286c8033cb4" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U01_Catalog" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(student: 1, batch: True, status: 201, total: 3)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="ade8225e-0007-7b2d-3378-b69cf9df8290">
+      <Execution id="b5d2fe0c-9112-4e78-a708-c67381781c2f" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E02_Limits" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;equipment-protected&quot;, status: 400)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="0d6eb3ff-0dba-876d-429c-c8baea0541df">
+      <Execution id="ec7a7677-a9d4-444d-96ca-35ebf95ac58e" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E06_ProtectedFields" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;status=Returned&quot;, expected: [3])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="82d149fe-5da6-269d-e65d-26eb1def78fd">
+      <Execution id="615f2ae8-79a6-4fde-8f5c-449ccc2fdd44" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;search=cRu&quot;, expected: [1, 3])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="8b9570ca-1f7a-ca17-e771-d6aec1d5d8ba">
+      <Execution id="79a4efd3-3f87-449a-82c2-b16dd419bd86" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E07a_Unreachable" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="f4dd5102-17b0-377c-5830-3ba5b827e718">
+      <Execution id="69e9c072-c1f1-4de5-af6b-f25bbd9d9759" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E07a_Unreachable" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_Missing_Item_And_Changes_Nothing" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="ade3938c-c4ff-4832-035a-9713eed44505">
+      <Execution id="5a2e57cf-2cd9-4c6d-9aba-fa5ee4089f3e" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests" name="CheckOut_Rejects_Missing_Item_And_Changes_Nothing" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;duplicate-items&quot;, status: 400, code: &quot;invalid_request&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="5ea165de-8d02-a7db-842e-657d89c86ef3">
+      <Execution id="e6846c00-a864-46d7-9356-b318b61bd6c4" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E03_Protocol" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;student-update&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="c44fee29-88c0-d802-ba69-704dc1ba9a80">
+      <Execution id="4409ad7b-f90e-4ea6-8436-a13b338a2ef2" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E01_Constraints" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_Fewer_Than_Two_Items" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="00be7c4e-8a88-75f4-a633-92bde25be283">
+      <Execution id="97f5017e-d873-4546-9263-b1fb79c3c78c" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests" name="CheckOut_Rejects_Fewer_Than_Two_Items" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U16_UpdateEquipment" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="4b44ba25-3c1e-6fa8-c9cb-3eecc0a9dfcd">
+      <Execution id="da727479-22cb-4c48-a74b-743ee83c07d3" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U16_UpdateEquipment" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_Ineligible_Student" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="5ad9f026-c191-e204-d5b8-8b069a6ce71f">
+      <Execution id="6a6029b9-00cb-4c14-ba9b-105fa171bb9c" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests" name="CheckOut_Rejects_Ineligible_Student" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;date&quot;, status: 400, code: &quot;invalid_request&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="4197c5c1-c407-dc9a-13f7-b27155864527">
+      <Execution id="5873d533-0a00-4a13-9a4a-2b8f70348e6d" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E03_Protocol" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;equipment-clear&quot;, status: 200)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="b6612899-8308-9768-efdd-f012d103cb9b">
+      <Execution id="929014a3-860d-4876-b4bf-07e4dd5eb48a" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E06_ProtectedFields" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E07b_Reachable500" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="666d3386-b457-9bb2-6bc9-5abf089641f6">
+      <Execution id="b3c879c1-93f9-4d2c-8a9f-731b63943fa2" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E07b_Reachable500" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;conflict&quot;, status: 409, code: &quot;conflict&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="36516978-b919-814f-7071-100f1b8df3cf">
+      <Execution id="0956c83a-2569-4d7f-b340-f0429b079a92" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E03_Protocol" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;equipment-field&quot;, status: 400, code: &quot;invalid_request&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="367d6334-0bd3-b2ca-c714-0d7f104ffa7b">
+      <Execution id="2784ca6b-a790-406d-b914-96c376c745bf" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E03_Protocol" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;student-field&quot;, status: 400, code: &quot;invalid_request&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="7b74725c-fce1-f857-e85c-762f1d22a24c">
+      <Execution id="17684e47-05a3-47a3-9cfd-e2ac8319966e" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E03_Protocol" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(student: 3, batch: True, status: 409, total: 2)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="8fc8865a-2db3-814a-2a26-be5b2a6adb62">
+      <Execution id="b5231771-addf-4017-b01d-adfa759f8d01" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E02_Limits" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;equipment-create&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="c2734116-6f5e-188f-567b-1694d3323cb1">
+      <Execution id="bcf1c929-8cde-4c0d-9c1a-7f065ed3d2ff" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E01_Constraints" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_Unavailable_Item_And_Changes_Nothing" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="465404b8-d490-2aa9-bda2-8a3f71d606b2">
+      <Execution id="ac7992c3-bfcd-4aed-b10e-b8b7f76ff8dc" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests" name="CheckOut_Rejects_Unavailable_Item_And_Changes_Nothing" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Succeeds_Exactly_At_The_Limit" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="6efd83ed-df26-83a7-3f0a-b7a58be6700b">
+      <Execution id="ac0689ba-09bd-4c50-9a0d-6798b5e1d2b2" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests" name="CheckOut_Succeeds_Exactly_At_The_Limit" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E08_PersistenceAcrossActualRestart" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="044705ac-0f00-0a0d-4a19-66613f9ab566">
+      <Execution id="a5697c7b-d4dd-4d23-90f5-9c4d8d6f5349" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E08_PersistenceAcrossActualRestart" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.Borrow_Fails_When_Equipment_Does_Not_Exist" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="49ee1b13-80a0-e1bb-f3ba-2b572eb53716">
+      <Execution id="0c1b9aa9-65b6-4d89-ab96-35787ea5c721" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.BorrowEquipmentServiceTests" name="Borrow_Fails_When_Equipment_Does_Not_Exist" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E03_Protocol(scenario: &quot;malformed&quot;, status: 400, code: &quot;invalid_request&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="f81a5999-1466-d047-b1ca-14d2d40076ab">
+      <Execution id="b912b67a-a000-47e0-8901-e92aed4e3698" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E03_Protocol" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.Lab6_OpenApi_MatchesHttpContract" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="03a49e52-ac94-a693-e26f-5389e5510856">
+      <Execution id="b2f733f8-deb8-4cec-a95d-4ab93834f352" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="Lab6_OpenApi_MatchesHttpContract" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;sort=expectedReturnDate&amp;direction=asc&quot;, expected: [1, 3, 4, 5])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="64c8cc63-37eb-9c11-db1a-04fcc9965332">
+      <Execution id="48edcceb-79f9-4a43-964d-b2b3364d529a" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E06_ProtectedFields(scenario: &quot;equipment-blank&quot;, status: 400)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="d296dfcc-35ce-6c49-3899-4ea3bdb79119">
+      <Execution id="6282283b-b46d-410b-8925-3cfcd3ce8052" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E06_ProtectedFields" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U01_Catalog(empty: True)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="ec439e69-d0de-9f13-de63-b5c2410065ba">
+      <Execution id="aaf21643-4afe-4752-8e3d-5417f77d4ee7" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U01_Catalog" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_When_Limit_Would_Be_Exceeded" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="3850bfa0-6f01-0236-89ae-c61c43a184bf">
+      <Execution id="e006a25b-3a34-4bdc-9e7b-46660598a4fe" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests" name="CheckOut_Rejects_When_Limit_Would_Be_Exceeded" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;student-db&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="e1b6718f-c580-358a-726f-4820e737e58a">
+      <Execution id="fa55a42c-8fc6-49ce-9126-8ca7a78cdb5f" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E01_Constraints" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;status=All&quot;, expected: [1, 3, 4, 5])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="a4c83984-5524-c26f-17d0-b3185ba6c4cb">
+      <Execution id="62cafc3d-6ef6-4a3b-8778-160a542717f4" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;&quot;, expected: [])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="a473333f-e32e-3556-8a8f-687103b3c9fb">
+      <Execution id="d76f47df-9e65-4c71-8826-13da3fd6e557" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests.CheckOut_Rejects_Return_Date_That_Is_Not_After_Today" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="0d2092a1-aa30-65f8-4147-0d7bf480bd90">
+      <Execution id="1ab7bf01-361e-4c3a-84f5-905892a1ff34" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.CheckOutMultipleServiceTests" name="CheckOut_Rejects_Return_Date_That_Is_Not_After_Today" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;search=aDa&amp;status=Active&amp;sort=expectedReturnDate&amp;d&quot;···, expected: [1])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="f9979a97-06d9-eeed-1cb9-50d5d1b82093">
+      <Execution id="f3be99c8-a3ab-43ee-bcc5-caf195397362" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U02_Available(none: True)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="3d30ceb6-21f7-ba0e-c47f-bc204e903483">
+      <Execution id="45bd214a-79ed-44e2-a772-d5ac4b26333f" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U02_Available" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;sort=expectedReturnDate&amp;direction=desc&quot;, expected: [3, 4, 5, 1])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="df592f2a-441c-fa1c-64a5-a8a85af71e50">
+      <Execution id="ec749961-6550-410a-8c26-2b8f9b7c571b" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.ReturnEquipmentServiceTests.Return_Succeeds_When_Borrowing_Is_Active" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="675ab45d-cfa1-49d9-8498-ad1bff897bcf">
+      <Execution id="1186ce42-b58b-402e-995d-1010f509fc8f" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.ReturnEquipmentServiceTests" name="Return_Succeeds_When_Borrowing_Is_Active" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U03_Single" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="4001e973-425d-6996-344e-886edea741c6">
+      <Execution id="3b6231e2-dae1-48af-b71b-8aaf0eacb447" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U03_Single" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U04_Active" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="de4acb9e-b142-b409-b786-690200b3566f">
+      <Execution id="89fd8c0a-e5fc-490e-b4cb-3ef6c9fb2c77" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U04_Active" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;sort=borrowedDate&amp;direction=asc&quot;, expected: [1, 3, 4, 5])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="161c57a5-dcff-712b-7a30-2ebe50aa88fc">
+      <Execution id="c40e5ce7-051b-4cbd-ba14-43984d807bd3" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.BorrowEquipmentServiceTests.Borrow_Fails_When_Student_Is_Not_Allowed_To_Borrow" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="8599196d-071f-bc14-eed7-4fefd18c0212">
+      <Execution id="7e1f6e3c-fb30-4432-8c7a-5214abbcfe23" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.BorrowEquipmentServiceTests" name="Borrow_Fails_When_Student_Is_Not_Allowed_To_Borrow" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;search=OjEc&quot;, expected: [3])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="bf3b5107-4087-f8f8-cc93-78c789f92627">
+      <Execution id="35400f4d-705a-4047-a8c3-7ca3aaa2fcd9" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.ReturnEquipmentServiceTests.Return_Fails_When_Borrowing_Does_Not_Exist" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="31bcbf13-01cd-0800-12cb-9eddaaa24ba3">
+      <Execution id="4c4e5a92-1ac5-4fbc-a176-9ae1d44cf536" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.ReturnEquipmentServiceTests" name="Return_Fails_When_Borrowing_Does_Not_Exist" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: &quot;search=t-30&quot;, expected: [4, 5])" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="d261784c-289b-0899-bfe1-2d52174bdc96">
+      <Execution id="6c65deae-44cd-473b-9cdf-16070359f8e7" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U09_Search" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E01_Constraints(scenario: &quot;due-date&quot;)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="e6ed4f07-a90a-2928-b9b2-c2744ea8a9bf">
+      <Execution id="aa05e273-69a8-4aec-8e38-e3b1a3ba4153" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E01_Constraints" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U02_Available(none: False)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="a8f546e2-dc9c-b1fe-f510-f6306ae070f3">
+      <Execution id="2f5969b6-017d-4b09-9592-eb9d3765298e" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_U02_Available" />
+    </UnitTest>
+    <UnitTest name="EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(student: 3, batch: False, status: 201, total: 3)" storage="c:\users\admin\documents\chatgpt\desktop laboratory activity (equipmentbarrowing)\equipmentborrowing\tests\equipmentborrowing.tests\bin\debug\net10.0\equipmentborrowing.tests.dll" id="2e473f0e-83f3-5bd7-f6e3-10c8fb588a97">
+      <Execution id="e45823cd-8609-4ce1-9811-3c88d88e68a0" />
+      <TestMethod codeBase="C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\bin\Debug\net10.0\EquipmentBorrowing.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="EquipmentBorrowing.Tests.Lab6Scenarios" name="TC6_E02_Limits" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="747e0990-d7b2-a2f6-d729-1d4b037b9972" executionId="bb846cdc-3072-48f8-908d-b286c8033cb4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0bd82b06-c3a8-a663-f23c-dfa20f54d3e9" executionId="9e1079d4-0175-49fd-bf1c-ed5fa497367c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01164f6d-aa63-22af-2404-f57bc71bcf06" executionId="cb622e8e-b09f-485c-a222-e7fd87e5c862" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5e04c4fb-0abe-31de-3d57-eece0edc2944" executionId="9d6bd1fc-be02-4715-beaf-f354493b88a8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f19ef74a-449d-8757-4544-a87a23fa2ea7" executionId="d14a314d-5941-4548-93b6-9b025809dd3f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c2734116-6f5e-188f-567b-1694d3323cb1" executionId="bcf1c929-8cde-4c0d-9c1a-7f065ed3d2ff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="367d6334-0bd3-b2ca-c714-0d7f104ffa7b" executionId="2784ca6b-a790-406d-b914-96c376c745bf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="465404b8-d490-2aa9-bda2-8a3f71d606b2" executionId="ac7992c3-bfcd-4aed-b10e-b8b7f76ff8dc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="49ee1b13-80a0-e1bb-f3ba-2b572eb53716" executionId="0c1b9aa9-65b6-4d89-ab96-35787ea5c721" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="82d149fe-5da6-269d-e65d-26eb1def78fd" executionId="615f2ae8-79a6-4fde-8f5c-449ccc2fdd44" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8c420820-94df-b8b9-3485-ffd61a4cd3a1" executionId="720927c9-9e40-4bf2-a5c4-756829490718" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="756bc4b7-f1d1-e320-1bb3-0e72cab07b62" executionId="e99b7d62-6540-40e5-b23b-f4df946bc9a8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4001e973-425d-6996-344e-886edea741c6" executionId="3b6231e2-dae1-48af-b71b-8aaf0eacb447" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ea165de-8d02-a7db-842e-657d89c86ef3" executionId="e6846c00-a864-46d7-9356-b318b61bd6c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a8f546e2-dc9c-b1fe-f510-f6306ae070f3" executionId="2f5969b6-017d-4b09-9592-eb9d3765298e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ae89d4ea-d4cf-90af-94e2-31ca5b015372" executionId="a3a005f1-dee8-4ad7-8603-d15b1087ebae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8fc8865a-2db3-814a-2a26-be5b2a6adb62" executionId="b5231771-addf-4017-b01d-adfa759f8d01" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bf3b5107-4087-f8f8-cc93-78c789f92627" executionId="35400f4d-705a-4047-a8c3-7ca3aaa2fcd9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8feed0a0-9921-2a82-abae-4df0557248da" executionId="d3e6770b-4044-4ab0-8f02-8e4693154022" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="64c8cc63-37eb-9c11-db1a-04fcc9965332" executionId="48edcceb-79f9-4a43-964d-b2b3364d529a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03a49e52-ac94-a693-e26f-5389e5510856" executionId="b2f733f8-deb8-4cec-a95d-4ab93834f352" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="161c57a5-dcff-712b-7a30-2ebe50aa88fc" executionId="c40e5ce7-051b-4cbd-ba14-43984d807bd3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2a66817-fdb1-aa4f-b756-c44c5c14b7b7" executionId="c6abef1d-bfe9-4c03-a770-f3174dcea0d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="de4acb9e-b142-b409-b786-690200b3566f" executionId="89fd8c0a-e5fc-490e-b4cb-3ef6c9fb2c77" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6974bc68-7768-9ef7-7adc-b5e5e8687c33" executionId="15ecf63b-334b-48cd-9347-ab4f8a371260" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aeea1729-8db2-a717-750c-76e9410d367d" executionId="cb2a421c-f32e-40ec-b764-2761627b06e4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0fd3f0e4-3926-a17c-fdd0-fe09aa57d6cd" executionId="acbf61b9-4941-4b95-82e9-a331c35da951" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d7edb315-3b93-c438-59a2-e5f2e22e79c0" executionId="3357362b-f1ee-4204-b075-90842136d410" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="df592f2a-441c-fa1c-64a5-a8a85af71e50" executionId="ec749961-6550-410a-8c26-2b8f9b7c571b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4197c5c1-c407-dc9a-13f7-b27155864527" executionId="5873d533-0a00-4a13-9a4a-2b8f70348e6d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31bcbf13-01cd-0800-12cb-9eddaaa24ba3" executionId="4c4e5a92-1ac5-4fbc-a176-9ae1d44cf536" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ade8225e-0007-7b2d-3378-b69cf9df8290" executionId="b5d2fe0c-9112-4e78-a708-c67381781c2f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b74725c-fce1-f857-e85c-762f1d22a24c" executionId="17684e47-05a3-47a3-9cfd-e2ac8319966e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6efd83ed-df26-83a7-3f0a-b7a58be6700b" executionId="ac0689ba-09bd-4c50-9a0d-6798b5e1d2b2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b6612899-8308-9768-efdd-f012d103cb9b" executionId="929014a3-860d-4876-b4bf-07e4dd5eb48a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d912fac7-faf2-5abd-be54-1787f4b7ba14" executionId="4898c65c-c425-4463-b3cd-efe906d60972" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="00be7c4e-8a88-75f4-a633-92bde25be283" executionId="97f5017e-d873-4546-9263-b1fb79c3c78c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a1f0755e-05ae-873d-ca70-7c5662e93565" executionId="144e7d57-25fa-49ba-9df5-e47dc769b3c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0dc7af4-e4f1-9862-5493-1bddccee84ae" executionId="54478b71-f4bc-432e-8e24-bbef8b93a743" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f4dd5102-17b0-377c-5830-3ba5b827e718" executionId="69e9c072-c1f1-4de5-af6b-f25bbd9d9759" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="62ef7830-978c-5d45-fc23-d6ce94dcacbc" executionId="931ce18d-d80f-49c2-b16c-f67142ae8da7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="666d3386-b457-9bb2-6bc9-5abf089641f6" executionId="b3c879c1-93f9-4d2c-8a9f-731b63943fa2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e6ed4f07-a90a-2928-b9b2-c2744ea8a9bf" executionId="aa05e273-69a8-4aec-8e38-e3b1a3ba4153" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8b2bce40-df1f-a6c0-e0fd-bd36c489a374" executionId="cceb3654-035e-4ed8-a460-fbaaccca14ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2e473f0e-83f3-5bd7-f6e3-10c8fb588a97" executionId="e45823cd-8609-4ce1-9811-3c88d88e68a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e1b6718f-c580-358a-726f-4820e737e58a" executionId="fa55a42c-8fc6-49ce-9126-8ca7a78cdb5f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="66831065-f114-df28-b899-02483ddd1bbf" executionId="f085222d-53e0-4fac-9370-cf7aa9b10c7b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4b44ba25-3c1e-6fa8-c9cb-3eecc0a9dfcd" executionId="da727479-22cb-4c48-a74b-743ee83c07d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d296dfcc-35ce-6c49-3899-4ea3bdb79119" executionId="6282283b-b46d-410b-8925-3cfcd3ce8052" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="675ab45d-cfa1-49d9-8498-ad1bff897bcf" executionId="1186ce42-b58b-402e-995d-1010f509fc8f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6526cd64-b74a-2411-f24a-a1b3d218d8d2" executionId="21614813-08ba-4ee0-9963-2752ad498e4b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0d2092a1-aa30-65f8-4147-0d7bf480bd90" executionId="1ab7bf01-361e-4c3a-84f5-905892a1ff34" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f9979a97-06d9-eeed-1cb9-50d5d1b82093" executionId="f3be99c8-a3ab-43ee-bcc5-caf195397362" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9fdb5e9f-cf80-38a3-e085-9be575233c51" executionId="b48afc7c-8321-413d-b7c1-f3ba35536273" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f630309f-87e9-7894-0629-6744e8ee204a" executionId="9a0207d1-b9b3-44c0-8cb6-9ca43db21e92" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7654f055-3791-dbe6-cf55-0b5b3feafeaf" executionId="7b5f3d42-3776-4af9-8448-0357af484038" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3850bfa0-6f01-0236-89ae-c61c43a184bf" executionId="e006a25b-3a34-4bdc-9e7b-46660598a4fe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="36516978-b919-814f-7071-100f1b8df3cf" executionId="0956c83a-2569-4d7f-b340-f0429b079a92" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="044705ac-0f00-0a0d-4a19-66613f9ab566" executionId="a5697c7b-d4dd-4d23-90f5-9c4d8d6f5349" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="89b9bdbe-b08e-3f79-668b-3ff828ad3189" executionId="1bb39645-021e-4133-9ba7-c19179f186ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0d6eb3ff-0dba-876d-429c-c8baea0541df" executionId="ec7a7677-a9d4-444d-96ca-35ebf95ac58e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c44fee29-88c0-d802-ba69-704dc1ba9a80" executionId="4409ad7b-f90e-4ea6-8436-a13b338a2ef2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a4c83984-5524-c26f-17d0-b3185ba6c4cb" executionId="62cafc3d-6ef6-4a3b-8778-160a542717f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d261784c-289b-0899-bfe1-2d52174bdc96" executionId="6c65deae-44cd-473b-9cdf-16070359f8e7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba31ba88-d7c6-c4ba-d3bb-758d6129d6a5" executionId="82c86d88-0efe-4409-bcae-6dbe785996bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f81a5999-1466-d047-b1ca-14d2d40076ab" executionId="b912b67a-a000-47e0-8901-e92aed4e3698" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ec439e69-d0de-9f13-de63-b5c2410065ba" executionId="aaf21643-4afe-4752-8e3d-5417f77d4ee7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="edcd41f7-5dba-50d9-fdb1-4704b6c64e19" executionId="a0a6a0f0-b0ac-461a-9edd-27510629b8d1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ade3938c-c4ff-4832-035a-9713eed44505" executionId="5a2e57cf-2cd9-4c6d-9aba-fa5ee4089f3e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3d30ceb6-21f7-ba0e-c47f-bc204e903483" executionId="45bd214a-79ed-44e2-a772-d5ac4b26333f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19491f66-b787-6155-01dd-f1f1d18607dc" executionId="bcfea6f5-02ea-4c5c-b60b-116247e65b69" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dfb9370b-e84f-60cb-cf66-a0591672f158" executionId="fc97594c-d836-4688-aba8-f3e04e6e18ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8599196d-071f-bc14-eed7-4fefd18c0212" executionId="7e1f6e3c-fb30-4432-8c7a-5214abbcfe23" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a473333f-e32e-3556-8a8f-687103b3c9fb" executionId="d76f47df-9e65-4c71-8826-13da3fd6e557" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0c39006e-98ea-b57e-f6f8-11e0820885f4" executionId="476daaaa-d58b-4160-93e6-1dcac64902d8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5e06242c-ae24-b234-40e5-c281e3bdebde" executionId="09317735-a20e-4d4a-9827-aa31506762d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ad9f026-c191-e204-d5b8-8b069a6ce71f" executionId="6a6029b9-00cb-4c14-ba9b-105fa171bb9c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8b9570ca-1f7a-ca17-e771-d6aec1d5d8ba" executionId="79a4efd3-3f87-449a-82c2-b16dd419bd86" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="677d9efa-c8d5-13de-b712-5f656c1cb48b" executionId="a43f6111-6976-4f4e-84b4-f1e7627b158e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65b1dcf8-2e91-c223-3fcf-fbe0f3dd858d" executionId="e07c8419-d220-48f7-b64d-b44c25b5fdc1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="80" executed="80" passed="70" failed="10" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.12)&#xD;
+[xUnit.net 00:00:01.35]   Discovering: EquipmentBorrowing.Tests&#xD;
+[xUnit.net 00:00:01.41]   Discovered:  EquipmentBorrowing.Tests&#xD;
+[xUnit.net 00:00:01.42]   Starting:    EquipmentBorrowing.Tests&#xD;
+[xUnit.net 00:01:15.63]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:01:15.63]                                                         ↓ (pos 0)&#xD;
+[xUnit.net 00:01:15.63]       Expected: ArraySelectIterator&lt;int, int&gt;          [4, 3]&#xD;
+[xUnit.net 00:01:15.63]       Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [3, 4]&#xD;
+[xUnit.net 00:01:15.63]                                                         ↑ (pos 0)&#xD;
+[xUnit.net 00:01:15.64]       Stack Trace:&#xD;
+[xUnit.net 00:01:15.64]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(212,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:15.64]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(213,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:15.64]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:18.69]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:01:18.69]                                                            ↓ (pos 1)&#xD;
+[xUnit.net 00:01:18.69]       Expected: ArraySelectIterator&lt;int, int&gt;          [2, 4, 3]&#xD;
+[xUnit.net 00:01:18.69]       Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [2, 3, 4]&#xD;
+[xUnit.net 00:01:18.69]                                                            ↑ (pos 1)&#xD;
+[xUnit.net 00:01:18.69]       Stack Trace:&#xD;
+[xUnit.net 00:01:18.69]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(212,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:18.69]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(213,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:18.69]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:25.04]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:01:25.04]                                                         ↓ (pos 0)&#xD;
+[xUnit.net 00:01:25.04]       Expected: ArraySelectIterator&lt;int, int&gt;          [4, 3, 1, 2]&#xD;
+[xUnit.net 00:01:25.04]       Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [3, 4, 1, 2]&#xD;
+[xUnit.net 00:01:25.04]                                                         ↑ (pos 0)&#xD;
+[xUnit.net 00:01:25.04]       Stack Trace:&#xD;
+[xUnit.net 00:01:25.04]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(212,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:25.04]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(213,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:25.04]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:34.52]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:01:34.52]                                                            ↓ (pos 1)&#xD;
+[xUnit.net 00:01:34.52]       Expected: ArraySelectIterator&lt;int, int&gt;          [1, 4, 3, 2]&#xD;
+[xUnit.net 00:01:34.52]       Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [1, 3, 4, 2]&#xD;
+[xUnit.net 00:01:34.52]                                                            ↑ (pos 1)&#xD;
+[xUnit.net 00:01:34.52]       Stack Trace:&#xD;
+[xUnit.net 00:01:34.52]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(212,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:34.52]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(213,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:34.52]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:40.66]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:01:40.66]                                                               ↓ (pos 2)&#xD;
+[xUnit.net 00:01:40.66]       Expected: ArraySelectIterator&lt;int, int&gt;          [2, 1, 4, 3]&#xD;
+[xUnit.net 00:01:40.66]       Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [2, 1, 3, 4]&#xD;
+[xUnit.net 00:01:40.66]                                                               ↑ (pos 2)&#xD;
+[xUnit.net 00:01:40.66]       Stack Trace:&#xD;
+[xUnit.net 00:01:40.66]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(212,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:40.66]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(213,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:40.66]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:44.07]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:01:44.07]                                                               ↓ (pos 2)&#xD;
+[xUnit.net 00:01:44.07]       Expected: ArraySelectIterator&lt;int, int&gt;          [2, 1, 4, 3]&#xD;
+[xUnit.net 00:01:44.07]       Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [2, 1, 3, 4]&#xD;
+[xUnit.net 00:01:44.07]                                                               ↑ (pos 2)&#xD;
+[xUnit.net 00:01:44.07]       Stack Trace:&#xD;
+[xUnit.net 00:01:44.07]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(212,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:44.07]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(213,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:44.07]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:47.66]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:01:47.66]                                                               ↓ (pos 2)&#xD;
+[xUnit.net 00:01:47.66]       Expected: ArraySelectIterator&lt;int, int&gt;          [2, 1, 4, 3]&#xD;
+[xUnit.net 00:01:47.66]       Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [2, 1, 3, 4]&#xD;
+[xUnit.net 00:01:47.66]                                                               ↑ (pos 2)&#xD;
+[xUnit.net 00:01:47.66]       Stack Trace:&#xD;
+[xUnit.net 00:01:47.66]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(212,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:47.66]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(213,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:47.66]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:52.13]       Assert.Equal() Failure: Collections differ&#xD;
+[xUnit.net 00:01:52.13]                                                               ↓ (pos 2)&#xD;
+[xUnit.net 00:01:52.13]       Expected: ArraySelectIterator&lt;int, int&gt;          [2, 1, 4, 3]&#xD;
+[xUnit.net 00:01:52.13]       Actual:   ArraySelectIterator&lt;BorrowingDto, int&gt; [2, 1, 3, 4]&#xD;
+[xUnit.net 00:01:52.13]                                                               ↑ (pos 2)&#xD;
+[xUnit.net 00:01:52.13]       Stack Trace:&#xD;
+[xUnit.net 00:01:52.13]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(212,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:52.13]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Scenarios.cs(213,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(String query, Int32[] expected)&#xD;
+[xUnit.net 00:01:52.13]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:02:57.30]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:02:57.30]       Expected: 3&#xD;
+[xUnit.net 00:02:57.30]       Actual:   4&#xD;
+[xUnit.net 00:02:57.30]       Stack Trace:&#xD;
+[xUnit.net 00:02:57.30]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Edges.cs(85,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(Int32 student, Boolean batch, Int32 status, Int32 total)&#xD;
+[xUnit.net 00:02:57.30]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Edges.cs(87,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(Int32 student, Boolean batch, Int32 status, Int32 total)&#xD;
+[xUnit.net 00:02:57.30]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Edges.cs(87,0): at EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(Int32 student, Boolean batch, Int32 status, Int32 total)&#xD;
+[xUnit.net 00:02:57.30]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:03:14.51]       GET http://127.0.0.1:55519/openapi/v1.json: expected 200, got 500. {"code":"server_error","message":"The server could not complete the request. Refresh before retrying."}&#xD;
+[xUnit.net 00:03:14.51]       Stack Trace:&#xD;
+[xUnit.net 00:03:14.51]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Host.cs(150,0): at EquipmentBorrowing.Tests.Lab6Host.Read[T](HttpResponseMessage response, Int32 status)&#xD;
+[xUnit.net 00:03:14.51]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Host.cs(144,0): at EquipmentBorrowing.Tests.Lab6Host.Get[T](String uri)&#xD;
+[xUnit.net 00:03:14.51]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Edges.cs(305,0): at EquipmentBorrowing.Tests.Lab6Scenarios.Lab6_OpenApi_MatchesHttpContract()&#xD;
+[xUnit.net 00:03:14.51]         C:\Users\admin\Documents\ChatGPT\Desktop Laboratory Activity (EquipmentBarrowing)\EquipmentBorrowing\tests\EquipmentBorrowing.Tests\Lab6Edges.cs(319,0): at EquipmentBorrowing.Tests.Lab6Scenarios.Lab6_OpenApi_MatchesHttpContract()&#xD;
+[xUnit.net 00:03:14.51]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:03:40.60]   Finished:    EquipmentBorrowing.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-AJ6J5GL" outcome="Error" timestamp="2026-11-28T14:02:18.0182960+08:00">
+        <Text>[xUnit.net 00:01:15.63]     EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: "search=t-30", expected: [4, 5]) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-AJ6J5GL" outcome="Error" timestamp="2026-11-28T14:02:21.0792943+08:00">
+        <Text>[xUnit.net 00:01:18.69]     EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: "status=Active", expected: [1, 4, 5]) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-AJ6J5GL" outcome="Error" timestamp="2026-11-28T14:02:27.4234129+08:00">
+        <Text>[xUnit.net 00:01:25.04]     EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: "sort=borrowedDate&amp;direction=desc", expected: [4, 5, 3, 1]) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-AJ6J5GL" outcome="Error" timestamp="2026-11-28T14:02:36.9078721+08:00">
+        <Text>[xUnit.net 00:01:34.52]     EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: "sort=expectedReturnDate&amp;direction=desc", expected: [3, 4, 5, 1]) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-AJ6J5GL" outcome="Error" timestamp="2026-11-28T14:02:43.0449857+08:00">
+        <Text>[xUnit.net 00:01:40.66]     EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: "status=All", expected: [1, 3, 4, 5]) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-AJ6J5GL" outcome="Error" timestamp="2026-11-28T14:02:46.4558214+08:00">
+        <Text>[xUnit.net 00:01:44.07]     EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: "sort=expectedReturnDate&amp;direction=asc", expected: [1, 3, 4, 5]) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-AJ6J5GL" outcome="Error" timestamp="2026-11-28T14:02:50.0402236+08:00">
+        <Text>[xUnit.net 00:01:47.66]     EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: "sort=borrowedDate&amp;direction=asc", expected: [1, 3, 4, 5]) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-AJ6J5GL" outcome="Error" timestamp="2026-11-28T14:02:54.5143826+08:00">
+        <Text>[xUnit.net 00:01:52.13]     EquipmentBorrowing.Tests.Lab6Scenarios.TC6_U09_Search(query: "", expected: []) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-AJ6J5GL" outcome="Error" timestamp="2026-11-28T14:03:59.6889647+08:00">
+        <Text>[xUnit.net 00:02:57.30]     EquipmentBorrowing.Tests.Lab6Scenarios.TC6_E02_Limits(student: 1, batch: True, status: 201, total: 3) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-AJ6J5GL" outcome="Error" timestamp="2026-11-28T14:04:16.8899084+08:00">
+        <Text>[xUnit.net 00:03:14.51]     EquipmentBorrowing.Tests.Lab6Scenarios.Lab6_OpenApi_MatchesHttpContract [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

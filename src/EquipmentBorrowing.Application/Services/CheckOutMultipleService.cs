@@ -1,4 +1,4 @@
-﻿using EquipmentBorrowing.Application.Exceptions;
+using EquipmentBorrowing.Application.Exceptions;
 using EquipmentBorrowing.Application.Interfaces;
 using EquipmentBorrowing.Domain;
 using CheckOutResult = EquipmentBorrowing.Application.Services.OperationResult<System.Collections.Generic.IReadOnlyList<EquipmentBorrowing.Domain.Borrowing>>;
@@ -17,6 +17,7 @@ public class CheckOutMultipleService
     private readonly IEquipmentRepository _equipment;
     private readonly IBorrowingRepository _borrowings;
     private readonly IUnitOfWork _unitOfWork;
+    private readonly TimeProvider _clock;
     private readonly IFaultInjector _faults;
 
     public CheckOutMultipleService(
@@ -24,12 +25,13 @@ public class CheckOutMultipleService
         IEquipmentRepository equipment,
         IBorrowingRepository borrowings,
         IUnitOfWork unitOfWork,
-        IFaultInjector faults)
+        IFaultInjector faults, TimeProvider? clock = null)
     {
         _students = students;
         _equipment = equipment;
         _borrowings = borrowings;
         _unitOfWork = unitOfWork;
+        _clock = clock ?? TimeProvider.System;
         _faults = faults;
     }
 
@@ -44,7 +46,7 @@ public class CheckOutMultipleService
         if (ids.Distinct().Count() != ids.Count)
             return CheckOutResult.Fail("The same item was selected more than once. Nothing was saved.");
 
-        var checkoutDate = DateOnly.FromDateTime(DateTime.Now);
+        var checkoutDate = DateOnly.FromDateTime(_clock.GetLocalNow().DateTime);
         var expectedReturnDate = DateOnly.FromDateTime(request.ExpectedReturnDate);
         if (expectedReturnDate <= checkoutDate)
             return CheckOutResult.Fail("The expected return date must be later than the checkout date (today).");

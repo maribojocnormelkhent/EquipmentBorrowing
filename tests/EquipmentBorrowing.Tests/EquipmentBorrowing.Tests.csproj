@@ -14,9 +14,16 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\EquipmentBorrowing.Api\EquipmentBorrowing.Api.csproj" />
+    <ProjectReference Include="..\..\src\EquipmentBorrowing.Desktop\EquipmentBorrowing.Desktop.csproj" />
     <ProjectReference Include="..\..\src\EquipmentBorrowing.Domain\EquipmentBorrowing.Domain.csproj" />
     <ProjectReference Include="..\..\src\EquipmentBorrowing.Application\EquipmentBorrowing.Application.csproj" />
     <ProjectReference Include="..\..\src\EquipmentBorrowing.Infrastructure\EquipmentBorrowing.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../docs/lab5-openapi.json" Link="lab5-openapi.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../docs/lab6/lab6-fixture.sql" Link="lab6-fixture.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
