@@ -1,6 +1,6 @@
 # Lab 5 API integration
 
-The local Lab 4 baseline is `014eb430d84a762cbb283304473594ba73366398`, the GitHub-tracking revision containing the Lab 4 verification evidence. Confirm this hash against the actual submission record. The prior revision is available in Git history. The final Lab 5 commit and `lab5-submitted` tag are pending acceptance evidence.
+The contributors confirmed that commit `014eb430d84a762cbb283304473594ba73366398` is their Lab 4 baseline and includes their cumulative work from Labs 1 through 4. The `lab5-submitted` Git tag identifies the final Lab 5 revision.
 
 Lab 4's Avalonia app opened an EF Core scope for each operation. Avalonia now calls `EquipmentApiClient` asynchronously. The API binds and validates wire DTOs, obtains application services and PostgreSQL repositories from a request-scoped container, and returns JSON. Existing EF migrations, domain records, foreign keys, unique indexes and the multi-item transaction remain in use. The desktop project references the contracts, application data types and domain classes and has no Infrastructure reference.
 
@@ -62,4 +62,4 @@ Endpoint handlers are in `ApiEndpoints.Map`. The desktop paths below are methods
 
 The 2026-11-28 run used a server calendar of 2026-11-28 and a checkout due date of 2026-11-30. The build had zero warnings and errors and all 16 existing unit tests passed. The HTTP log contains the T05 injected 500 and identical PostgreSQL snapshots before and after the attempt. To repeat the scripted HTTP cases, run `./docs/lab5-http-checks.ps1` in PowerShell 7 with psql on PATH and your disposable database selected through the PostgreSQL client environment. Use the `-Fault` switch only while the fault seam is enabled.
 
-For each run, record the date, server date, resolved IDs, request/response, fresh SQL results, diagnosis, fix and retest. The recorded Lab 4 revision is verifiable from Git history. Confirmation that it matches the Classroom submission remains pending before recording the final baseline and pushing the submission tag.
+For each run, record the date, server date, resolved IDs, request/response, fresh SQL results, diagnosis, fix and retest. The baseline commit and final submission tag are both available in the repository history.
