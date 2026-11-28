@@ -51,7 +51,7 @@ Endpoint handlers are in `ApiEndpoints.Map`. The desktop paths below are methods
 
 | Case | Expected | Observed and evidence |
 | --- | --- | --- |
-| T01 | Independent reads and all 16 OpenAPI operations | HTTP reads and OpenAPI operation inventory captured. See [HTTP and SQL evidence](lab5-http-evidence.txt) and [smoke results](Lab5-Smoke.md). |
+| T01 | Independent reads and all 16 OpenAPI operations | Independent HTTP reads captured. Compared the live OpenAPI document against API-01–16 for methods, routes, request and success response schemas, JSON field names, and published error status codes. See the [OpenAPI snapshot](lab5-openapi.json), [HTTP and SQL evidence](lab5-http-evidence.txt), and [smoke results](Lab5-Smoke.md). |
 | T02 | Student changes, uniqueness and eligibility persist | Executed against the disposable PostgreSQL database. See [HTTP and SQL evidence](lab5-http-evidence.txt). |
 | T03 | Equipment changes persist and availability stays protected | Executed against the disposable PostgreSQL database. See [HTTP and SQL evidence](lab5-http-evidence.txt). |
 | T04 | Issue and return persist across restart | Executed against the disposable PostgreSQL database. See [HTTP and SQL evidence](lab5-http-evidence.txt). |
