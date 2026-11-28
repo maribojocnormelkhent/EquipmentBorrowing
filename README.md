@@ -3,7 +3,7 @@
 ITSD 81 Desktop Application Development
 
 - Laboratory Activity 1: "From Requirements to Application Structure"
-- Laboratory Activity 4: "Advanced Data-Driven Workflows and PostgreSQL Integration" (this version)
+- Laboratory Activity 4: "Advanced Data-Driven Workflows and PostgreSQL Integration"
 
 **Contributors (pair)**
 
@@ -14,6 +14,8 @@ Repository: https://github.com/maribojocnormelkhent/EquipmentBorrowing
 
 The application is a C#/.NET desktop program (Avalonia, CommunityToolkit.Mvvm) that lets laboratory staff register students and equipment,
 issue one or several items together, return items, and review histories. Data is stored in PostgreSQL through EF Core and Npgsql.
+For the current application, follow the Lab 5 setup for the API and desktop and the Lab 6 setup for regression testing.
+
 Documents: [use-case diagram](docs/Use-Case-Diagram.md) · [use-case suite](docs/Use-Case-Suite.md) ·
 [traceability matrix](docs/Traceability-Matrix.md) · [verification evidence](docs/Verification-Evidence.md) · [analysis (Lab 1)](docs/Analysis.md) · [submission checklist](docs/Submission-Checklist.md).
 
@@ -59,6 +61,8 @@ dotnet test EquipmentBorrowing.sln -c Release
 ---
 
 ## Part I: Laboratory Activity 4
+
+These setup and architecture notes describe the Lab 4 baseline at `014eb43`. For the current API-driven architecture and setup, see [Lab 5 API integration](docs/Lab5.md).
 
 ### 1. Prerequisites
 
@@ -180,7 +184,7 @@ git log --oneline
 
 ## Part II: Earlier documentation (Laboratories 1 to 3)
 
-The text below is preserved from the earlier submissions. Parts that describe SQLite are marked as superseded by Part I.
+The sections below describe the earlier implementation stages. Lab 1 covers solution structure, dependency direction, use-case mapping and reflection. Lab 2 covers the Avalonia project, MVVM and borrow/return flows. Lab 3 records the SQLite transition. Use Part I for the Lab 4 PostgreSQL baseline and Lab 5 for current application setup.
 
 ### 1. Solution Structure
 
@@ -383,7 +387,7 @@ available again. The active borrowings list is reloaded afterward.
    
 ### Relational Database Design (Lab 3 version, extended in Lab 4)
 
-See docs/database-diagram.png. **That image is from Lab 3 and is outdated**: Lab 4 adds `StudentNumber`, `Identifier`, `Contact`, `Description`, `ActualReturnDate`, the unique indexes and the partial unique index described in Part I, section 7.
+See the [Lab 3 relational diagram](docs/Database-diagram.png). The diagram shows the original SQLite schema. Lab 4 adds `StudentNumber`, `Identifier`, `Contact`, `Description`, `ActualReturnDate`, the unique indexes and the partial unique index described in Part I, section 7.
 
 Students(Id PK, Name, IsAllowedToBorrow)
 Equipment(Id PK, Name, IsAvailable)
@@ -421,20 +425,33 @@ and SQLite.
 
 ### Migration Process (Lab 3, superseded: see the PostgreSQL migration steps above)
 
-Run from Package Manager Console with Default project set to
+At the Lab 3 stage, the migration commands were run from Package Manager Console with Default project set to
 EquipmentBorrowing.Infrastructure and Startup project set to
 EquipmentBorrowing.Desktop:
 
 Add-Migration InitialCreate
 Update-Database
 
-### Generated SQL
+### Generated SQL (Lab 3 SQLite)
 
-The Lab 3 placeholder was replaced. To see the SQL that EF Core sends to PostgreSQL, enable
-`LogTo`/`EnableSensitiveDataLogging` temporarily in a development build, or read the statements in
-pgAdmin under *Tools > Server Activity*. The Lab 4 queries (for example the history join in
-`EfBorrowingQueryRepository`) translate to a three-table `JOIN` with `ILIKE` filters and
-`ORDER BY ... , "Id"`.
+The SQLite provider generated the output below using `ToQueryString()` with the historical model from `effcb1c` and EF Core SQLite 8.0.11. The archived project omits the provider reference, so it was supplied in a temporary copy for this inspection.
+
+`db.Equipment.AsNoTracking()` reads the catalog without tracking the returned entities.
+
+```sql
+SELECT "e"."Id", "e"."IsAvailable", "e"."Name"
+FROM "Equipment" AS "e"
+```
+
+`db.Borrowings.AsNoTracking().Where(b => b.Status == BorrowingStatus.Active)` returns only active borrowings. EF Core maps the status enum to the stored string value.
+
+```sql
+SELECT "b"."Id", "b"."DateBorrowed", "b"."EquipmentId", "b"."ExpectedReturnDate", "b"."Status", "b"."StudentId"
+FROM "Borrowings" AS "b"
+WHERE "b"."Status" = 'Active'
+```
+
+See [Lab 3 SQL exercises](docs/database-queries.sql.txt) for the separate handwritten SQL. The Lab 4 history query in `EfBorrowingQueryRepository` uses PostgreSQL joins, `ILIKE` filters, and an ID tie-breaker.
 
 ### Persistence Demonstration
 
