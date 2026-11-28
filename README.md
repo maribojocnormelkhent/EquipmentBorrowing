@@ -1,11 +1,3 @@
-# Lab 6 automated verification and regression
-
-See the [Lab 6 submission index](docs/lab6/README.md) for test setup, reproducible fixtures, execution results, traceability, manual acceptance, and revision references. Lab 6 continues the API-driven Campus Equipment Borrowing System from the authentic `lab5-submitted` revision. The earlier documentation follows for continuity.
-
-# Lab 5 setup
-
-See [Lab 5 API integration](docs/Lab5.md) for current API, PostgreSQL and desktop setup. The earlier Lab 4 notes follow for continuity.
-
 # Campus Equipment Borrowing System
 
 ITSD 81 Desktop Application Development
@@ -24,6 +16,45 @@ The application is a C#/.NET desktop program (Avalonia, CommunityToolkit.Mvvm) t
 issue one or several items together, return items, and review histories. Data is stored in PostgreSQL through EF Core and Npgsql.
 Documents: [use-case diagram](docs/Use-Case-Diagram.md) · [use-case suite](docs/Use-Case-Suite.md) ·
 [traceability matrix](docs/Traceability-Matrix.md) · [verification evidence](docs/Verification-Evidence.md) · [analysis (Lab 1)](docs/Analysis.md) · [submission checklist](docs/Submission-Checklist.md).
+
+---
+
+## Lab 5 — REST API and Avalonia Integration
+
+Lab 5 moved database access behind an ASP.NET Core REST API. The Avalonia desktop calls the API asynchronously over HTTP, and the API runs the application services and PostgreSQL persistence. The lab introduced 16 API contracts under `/api/v1` and published an OpenAPI specification.
+
+See the [Lab 5 setup and acceptance evidence](docs/Lab5.md), [OpenAPI snapshot](docs/lab5-openapi.json), and original `lab5-submitted` tag.
+
+---
+
+## Lab 6 — Automated Verification and Regression Testing
+
+### 1. What changed
+
+- Extended the xUnit suite to exercise the real ASP.NET Core API, its OpenAPI contract, and PostgreSQL. Tests start their own API processes and use disposable databases seeded with the S1–S4 and E1–E7 fixtures and a fixed calendar date.
+- Verified the 14 required use cases and all 16 API contracts across the 22 automated objectives. Tested validation, borrowing limits, integrity constraints, rollback, recovery and persistence across an actual API restart.
+- Corrected Borrowing Records to show the API client's error message. Fixed two test expectations exposed by the initial run, and restored the OpenAPI dependency pin from the original Lab 5 submission.
+
+### 2. Run the regression suite
+
+Use the .NET 10 SDK and a disposable PostgreSQL server. See the [Lab 6 setup](docs/lab6/README.md) for the connection settings and manual acceptance steps.
+
+```powershell
+$env:LAB6_POSTGRES = Read-Host 'Disposable PostgreSQL connection string'
+dotnet test EquipmentBorrowing.sln -c Release
+```
+
+### 3. Submission checklist
+
+- [x] **Source and revision history** — The cumulative solution continues from the original `lab5-submitted` tag. The verified Lab 6 implementation is tagged `lab6-submitted`.
+- [x] **Use cases and API contracts** — Verified UC-01–09 and UC-12–16, API-01–16 through real HTTP, and OpenAPI consistency. [Traceability](docs/lab6/traceability.md)
+- [x] **Automated objectives and regression** — All 22 objectives have enabled assertions and recorded results. The final run passed 80 of 80 xUnit tests, including 16 earlier unit tests. [Execution record](docs/lab6/execution.md)
+- [x] **Repeatable setup and fixtures** — Each automated database scenario or theory row starts with isolated data using S1–S4, E1–E7 and fixed D = 2026-11-28. Credentials are supplied locally. [Setup and fixtures](docs/lab6/README.md)
+- [x] **PostgreSQL integrity and recovery** — Verified uniqueness, relationships, limits, stale conflicts, rollback after a write, fresh-connection persistence and an actual API restart. Checked an unknown outcome after a simulated lost HTTP acknowledgement using an independent read. [Edge-case results](docs/lab6/execution.md#tc6-e01)
+- [x] **Manual acceptance** — MA6-01 verified responsiveness and recovery after an API outage. MA6-02 verified independent API operation and that an external update appeared in Avalonia after refresh. Both passed. [Manual evidence](docs/lab6/manual.md)
+- [x] **Defects, corrections and retests** — Recorded the initial failures, diagnosis, corrections and final results. [Defect log](docs/lab6/defects.md)
+- [x] **Handout requirements, rubric and evidence** — Included both handout extractions, the weighted rubric, setup and execution instructions, and evidence for the automated suite and desktop checks. [Submission index](docs/lab6/README.md) · [Requirements and rubric](docs/lab6/requirements.md)
+- [ ] **Individual submission** — Each partner submits the GitHub submission link and includes both partners’ full names and student IDs in the private submission comment.
 
 ---
 
