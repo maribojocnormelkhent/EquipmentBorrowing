@@ -1,6 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using EquipmentBorrowing.Application.Exceptions;
 using EquipmentBorrowing.Application.Services;
 using System;
 using System.Collections.Generic;
@@ -11,7 +10,7 @@ namespace EquipmentBorrowing.Desktop.ViewModels;
 
 public partial class BorrowingsViewModel : ObservableObject
 {
-    private readonly IUseCaseExecutor _executor;
+    private readonly EquipmentApiClient _api;
 
     public ObservableCollection<BorrowingDetail> ActiveBorrowings { get; } = new();
 
@@ -27,9 +26,9 @@ public partial class BorrowingsViewModel : ObservableObject
     [ObservableProperty]
     private bool isLoading;
 
-    public BorrowingsViewModel(IUseCaseExecutor executor)
+    public BorrowingsViewModel(EquipmentApiClient api)
     {
-        _executor = executor;
+        _api = api;
     }
 
     public async Task LoadAsync()
@@ -38,8 +37,7 @@ public partial class BorrowingsViewModel : ObservableObject
         EmptyMessage = null;
         try
         {
-            var items = await _executor.ExecuteAsync<BorrowingQueryService, IReadOnlyList<BorrowingDetail>>(
-                s => s.GetActiveAsync());
+            var items = await _api.GetActiveAsync();
 
             ActiveBorrowings.Clear();
             foreach (var item in items)
@@ -47,9 +45,9 @@ public partial class BorrowingsViewModel : ObservableObject
 
             EmptyMessage = items.Count == 0 ? "No active borrowings." : null;
         }
-        catch (Exception)
+        catch (ApiClientException ex)
         {
-            StatusMessage = "Could not load borrowings from the database. Check the connection and try again.";
+            StatusMessage = ex.Message;
         }
         finally
         {
@@ -77,24 +75,15 @@ public partial class BorrowingsViewModel : ObservableObject
 
         try
         {
-            var result = await _executor.ExecuteAsync<ReturnEquipmentService, ReturnEquipmentResult>(
-                s => s.ExecuteAsync(request));
+            var result = await _api.ReturnAsync(request);
 
             StatusMessage = result.Success
                 ? $"Borrowing #{result.Borrowing!.Id} returned successfully."
                 : $"Could not return: {result.ErrorMessage}";
         }
-        catch (CommitOutcomeUnknownException ex)
+        catch (ApiClientException ex)
         {
             StatusMessage = ex.Message;
-        }
-        catch (PersistenceException ex)
-        {
-            StatusMessage = ex.Message;
-        }
-        catch (Exception)
-        {
-            StatusMessage = "Unexpected error. Nothing was confirmed; reload and check before retrying.";
         }
 
         await LoadAsync();

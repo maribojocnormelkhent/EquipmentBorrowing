@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EquipmentBorrowing.Application.Services;
 using EquipmentBorrowing.Domain;
@@ -12,7 +12,7 @@ namespace EquipmentBorrowing.Desktop.ViewModels;
 
 public partial class HistoryViewModel : ObservableObject
 {
-    private readonly IUseCaseExecutor _executor;
+    private readonly EquipmentApiClient _api;
     private int _studentRequestId;
     private int _equipmentRequestId;
 
@@ -32,9 +32,9 @@ public partial class HistoryViewModel : ObservableObject
     [ObservableProperty] private string? equipmentMessage;
     [ObservableProperty] private bool equipmentMessageIsError;
 
-    public HistoryViewModel(IUseCaseExecutor executor)
+    public HistoryViewModel(EquipmentApiClient api)
     {
-        _executor = executor;
+        _api = api;
     }
 
     partial void OnSelectedStudentChanged(Student? value) => _ = LoadStudentHistoryAsync(value);
@@ -48,10 +48,8 @@ public partial class HistoryViewModel : ObservableObject
 
         try
         {
-            var students = await _executor.ExecuteAsync<StudentManagementService, IReadOnlyList<Student>>(
-                s => s.SearchAsync(null));
-            var equipment = await _executor.ExecuteAsync<EquipmentManagementService, IReadOnlyList<Equipment>>(
-                s => s.SearchAsync(null, false));
+            var students = await _api.StudentsAsync(null);
+            var equipment = await _api.EquipmentAsync(null, false);
 
             Students.Clear();
             foreach (var student in students)
@@ -65,11 +63,11 @@ public partial class HistoryViewModel : ObservableObject
             SelectedStudent = Students.FirstOrDefault(s => s.Id == studentId);
             SelectedEquipment = EquipmentItems.FirstOrDefault(e => e.Id == equipmentId);
         }
-        catch (Exception)
+        catch (ApiClientException ex)
         {
-            StudentMessage = "Could not load students. Check the database connection and press Reload.";
+            StudentMessage = ex.Message;
             StudentMessageIsError = true;
-            EquipmentMessage = "Could not load equipment. Check the database connection and press Reload.";
+            EquipmentMessage = ex.Message;
             EquipmentMessageIsError = true;
         }
     }
@@ -93,8 +91,7 @@ public partial class HistoryViewModel : ObservableObject
         IsStudentLoading = true;
         try
         {
-            var result = await _executor.ExecuteAsync<BorrowingQueryService, OperationResult<IReadOnlyList<BorrowingDetail>>>(
-                s => s.GetStudentHistoryAsync(student.Id));
+            var result = await _api.GetStudentHistoryAsync(student.Id);
 
             if (request != _studentRequestId)
                 return;
@@ -111,12 +108,12 @@ public partial class HistoryViewModel : ObservableObject
 
             StudentMessage = result.Message;
         }
-        catch (Exception)
+        catch (ApiClientException ex)
         {
             if (request != _studentRequestId)
                 return;
 
-            StudentMessage = "Could not load this student's history. Check the database connection and try again.";
+            StudentMessage = ex.Message;
             StudentMessageIsError = true;
         }
         finally
@@ -142,8 +139,7 @@ public partial class HistoryViewModel : ObservableObject
         IsEquipmentLoading = true;
         try
         {
-            var result = await _executor.ExecuteAsync<BorrowingQueryService, OperationResult<IReadOnlyList<BorrowingDetail>>>(
-                s => s.GetEquipmentHistoryAsync(item.Id));
+            var result = await _api.GetEquipmentHistoryAsync(item.Id);
 
             if (request != _equipmentRequestId)
                 return;
@@ -160,12 +156,12 @@ public partial class HistoryViewModel : ObservableObject
 
             EquipmentMessage = result.Message;
         }
-        catch (Exception)
+        catch (ApiClientException ex)
         {
             if (request != _equipmentRequestId)
                 return;
 
-            EquipmentMessage = "Could not load this item's history. Check the database connection and try again.";
+            EquipmentMessage = ex.Message;
             EquipmentMessageIsError = true;
         }
         finally

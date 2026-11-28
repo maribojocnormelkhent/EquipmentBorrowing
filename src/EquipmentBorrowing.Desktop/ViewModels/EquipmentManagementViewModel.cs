@@ -1,6 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using EquipmentBorrowing.Application.Exceptions;
 using EquipmentBorrowing.Application.Services;
 using EquipmentBorrowing.Domain;
 using System;
@@ -13,7 +12,7 @@ namespace EquipmentBorrowing.Desktop.ViewModels;
 
 public partial class EquipmentManagementViewModel : ObservableObject
 {
-    private readonly IUseCaseExecutor _executor;
+    private readonly EquipmentApiClient _api;
 
     public ObservableCollection<Equipment> Items { get; } = new();
 
@@ -26,9 +25,9 @@ public partial class EquipmentManagementViewModel : ObservableObject
     [ObservableProperty] private string? statusMessage;
     [ObservableProperty] private bool isBusy;
 
-    public EquipmentManagementViewModel(IUseCaseExecutor executor)
+    public EquipmentManagementViewModel(EquipmentApiClient api)
     {
-        _executor = executor;
+        _api = api;
     }
 
     partial void OnSelectedItemChanged(Equipment? value)
@@ -46,8 +45,7 @@ public partial class EquipmentManagementViewModel : ObservableObject
         IsBusy = true;
         try
         {
-            var items = await _executor.ExecuteAsync<EquipmentManagementService, IReadOnlyList<Equipment>>(
-                s => s.SearchAsync(SearchText, AvailableOnly));
+            var items = await _api.EquipmentAsync(SearchText, AvailableOnly);
 
             Items.Clear();
             foreach (var item in items)
@@ -61,9 +59,9 @@ public partial class EquipmentManagementViewModel : ObservableObject
                     ? "No equipment registered yet."
                     : "No equipment matches your search.";
         }
-        catch (Exception)
+        catch (ApiClientException ex)
         {
-            StatusMessage = "Could not load equipment from the database. Check the connection and try again.";
+            StatusMessage = ex.Message;
         }
         finally
         {
@@ -115,30 +113,20 @@ public partial class EquipmentManagementViewModel : ObservableObject
             new UpdateEquipmentRequest(id, EditIdentifier, EditName, EditDescription)));
     }
 
-    private async Task RunAsync(Func<EquipmentManagementService, Task<OperationResult<Equipment>>> operation)
+    private async Task RunAsync(Func<EquipmentApiClient, Task<OperationResult<Equipment>>> operation)
     {
         IsBusy = true;
         try
         {
-            var result = await _executor.ExecuteAsync<EquipmentManagementService, OperationResult<Equipment>>(operation);
+            var result = await operation(_api);
             StatusMessage = result.Message;
 
             if (result.Success)
                 await LoadAsync(result.Value!.Id);
         }
-        catch (CommitOutcomeUnknownException ex)
+        catch (ApiClientException ex)
         {
             StatusMessage = ex.Message;
-            await LoadAsync();
-        }
-        catch (PersistenceException ex)
-        {
-            StatusMessage = ex.Message;
-            await LoadAsync();
-        }
-        catch (Exception)
-        {
-            StatusMessage = "Unexpected error. Nothing was confirmed; reload and check before retrying.";
         }
         finally
         {

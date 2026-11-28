@@ -1,6 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using EquipmentBorrowing.Application.Exceptions;
 using EquipmentBorrowing.Application.Services;
 using EquipmentBorrowing.Domain;
 using System;
@@ -13,7 +12,7 @@ namespace EquipmentBorrowing.Desktop.ViewModels;
 
 public partial class StudentsViewModel : ObservableObject
 {
-    private readonly IUseCaseExecutor _executor;
+    private readonly EquipmentApiClient _api;
 
     public ObservableCollection<Student> Students { get; } = new();
 
@@ -25,9 +24,9 @@ public partial class StudentsViewModel : ObservableObject
     [ObservableProperty] private string? statusMessage;
     [ObservableProperty] private bool isBusy;
 
-    public StudentsViewModel(IUseCaseExecutor executor)
+    public StudentsViewModel(EquipmentApiClient api)
     {
-        _executor = executor;
+        _api = api;
     }
 
     partial void OnSelectedStudentChanged(Student? value)
@@ -45,8 +44,7 @@ public partial class StudentsViewModel : ObservableObject
         IsBusy = true;
         try
         {
-            var items = await _executor.ExecuteAsync<StudentManagementService, IReadOnlyList<Student>>(
-                s => s.SearchAsync(SearchText));
+            var items = await _api.StudentsAsync(SearchText);
 
             Students.Clear();
             foreach (var item in items)
@@ -60,9 +58,9 @@ public partial class StudentsViewModel : ObservableObject
                     ? "No students registered yet."
                     : "No students match your search.";
         }
-        catch (Exception)
+        catch (ApiClientException ex)
         {
-            StatusMessage = "Could not load students from the database. Check the connection and try again.";
+            StatusMessage = ex.Message;
         }
         finally
         {
@@ -131,30 +129,20 @@ public partial class StudentsViewModel : ObservableObject
         await RunAsync(s => s.SetEligibilityAsync(id, allowed));
     }
 
-    private async Task RunAsync(Func<StudentManagementService, Task<OperationResult<Student>>> operation)
+    private async Task RunAsync(Func<EquipmentApiClient, Task<OperationResult<Student>>> operation)
     {
         IsBusy = true;
         try
         {
-            var result = await _executor.ExecuteAsync<StudentManagementService, OperationResult<Student>>(operation);
+            var result = await operation(_api);
             StatusMessage = result.Message;
 
             if (result.Success)
                 await LoadAsync(result.Value!.Id);
         }
-        catch (CommitOutcomeUnknownException ex)
+        catch (ApiClientException ex)
         {
             StatusMessage = ex.Message;
-            await LoadAsync();
-        }
-        catch (PersistenceException ex)
-        {
-            StatusMessage = ex.Message;
-            await LoadAsync();
-        }
-        catch (Exception)
-        {
-            StatusMessage = "Unexpected error. Nothing was confirmed; reload and check before retrying.";
         }
         finally
         {

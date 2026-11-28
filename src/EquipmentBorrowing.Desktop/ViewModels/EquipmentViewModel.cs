@@ -1,7 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using EquipmentBorrowing.Application.Exceptions;
-using EquipmentBorrowing.Application.Interfaces;
 using EquipmentBorrowing.Application.Services;
 using EquipmentBorrowing.Domain;
 using System;
@@ -15,7 +13,7 @@ namespace EquipmentBorrowing.Desktop.ViewModels;
 
 public partial class EquipmentViewModel : ObservableObject
 {
-    private readonly IUseCaseExecutor _executor;
+    private readonly EquipmentApiClient _api;
 
     public ObservableCollection<Equipment> EquipmentItems { get; } = new();
     public ObservableCollection<Student> Students { get; } = new();
@@ -29,19 +27,17 @@ public partial class EquipmentViewModel : ObservableObject
     [ObservableProperty]
     private string? statusMessage;
 
-    public EquipmentViewModel(IUseCaseExecutor executor)
+    public EquipmentViewModel(EquipmentApiClient api)
     {
-        _executor = executor;
+        _api = api;
     }
 
     public async Task LoadAsync()
     {
         try
         {
-            var items = await _executor.ExecuteAsync<IEquipmentRepository, IReadOnlyList<Equipment>>(
-                r => r.GetAllAsync());
-            var students = await _executor.ExecuteAsync<IStudentRepository, IReadOnlyList<Student>>(
-                r => r.GetAllAsync());
+            var items = await _api.EquipmentAsync();
+            var students = await _api.StudentsAsync();
 
             EquipmentItems.Clear();
             foreach (var item in items)
@@ -54,9 +50,9 @@ public partial class EquipmentViewModel : ObservableObject
             if (items.Count == 0)
                 StatusMessage = "No equipment registered yet.";
         }
-        catch (Exception)
+        catch (ApiClientException ex)
         {
-            StatusMessage = "Could not load data from the database. Check the connection and try again.";
+            StatusMessage = ex.Message;
         }
     }
 
@@ -82,8 +78,7 @@ public partial class EquipmentViewModel : ObservableObject
 
         await RunAsync(async () =>
         {
-            var result = await _executor.ExecuteAsync<BorrowEquipmentService, BorrowEquipmentResult>(
-                s => s.ExecuteAsync(request));
+            var result = await _api.BorrowAsync(request);
 
             return result.Success
                 ? $"Borrowed successfully. Borrowing #{result.Borrowing!.Id} created."
@@ -106,8 +101,7 @@ public partial class EquipmentViewModel : ObservableObject
 
         await RunAsync(async () =>
         {
-            var result = await _executor.ExecuteAsync<CheckOutMultipleService, OperationResult<IReadOnlyList<Borrowing>>>(
-                s => s.ExecuteAsync(request));
+            var result = await _api.CheckoutAsync(request);
 
             return result.Success ? result.Message : $"Could not check out: {result.Message}";
         });
@@ -119,17 +113,9 @@ public partial class EquipmentViewModel : ObservableObject
         {
             StatusMessage = await operation();
         }
-        catch (CommitOutcomeUnknownException ex)
+        catch (ApiClientException ex)
         {
             StatusMessage = ex.Message;
-        }
-        catch (PersistenceException ex)
-        {
-            StatusMessage = ex.Message;
-        }
-        catch (Exception)
-        {
-            StatusMessage = "Unexpected error. Nothing was confirmed; reload and check before retrying.";
         }
 
         await LoadAsync();

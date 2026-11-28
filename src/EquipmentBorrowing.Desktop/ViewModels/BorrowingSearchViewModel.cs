@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EquipmentBorrowing.Application.Services;
 using System;
@@ -11,7 +11,7 @@ namespace EquipmentBorrowing.Desktop.ViewModels;
 
 public partial class BorrowingSearchViewModel : ObservableObject
 {
-    private readonly IUseCaseExecutor _executor;
+    private readonly EquipmentApiClient _api;
     private int _requestId;
 
     public IReadOnlyList<BorrowingStatusFilter> StatusOptions { get; } = Enum.GetValues<BorrowingStatusFilter>();
@@ -28,9 +28,9 @@ public partial class BorrowingSearchViewModel : ObservableObject
     [ObservableProperty] private string? message;
     [ObservableProperty] private bool messageIsError;
 
-    public BorrowingSearchViewModel(IUseCaseExecutor executor)
+    public BorrowingSearchViewModel(EquipmentApiClient api)
     {
-        _executor = executor;
+        _api = api;
     }
 
     public async Task LoadAsync()
@@ -44,8 +44,7 @@ public partial class BorrowingSearchViewModel : ObservableObject
 
         try
         {
-            var items = await _executor.ExecuteAsync<BorrowingQueryService, IReadOnlyList<BorrowingDetail>>(
-                s => s.SearchAsync(criteria));
+            var items = await _api.SearchAsync(criteria);
 
             if (request != _requestId)
                 return;
@@ -58,13 +57,13 @@ public partial class BorrowingSearchViewModel : ObservableObject
                 ? "No borrowing records match your criteria."
                 : $"{items.Count} record(s) found.";
         }
-        catch (Exception)
+        catch (ApiClientException ex)
         {
             if (request != _requestId)
                 return;
 
             Records.Clear();
-            Message = "Could not load borrowing records. Check the database connection and try again.";
+            Message = ex.Message;
             MessageIsError = true;
         }
         finally

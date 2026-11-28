@@ -1,21 +1,153 @@
+# Lab 5 setup
+
+See [Lab 5 API integration](docs/Lab5.md) for current API, PostgreSQL and desktop setup. The earlier Lab 4 notes follow for continuity.
+
 # Campus Equipment Borrowing System
 
-Laboratory Activity 1 — ITSD 81 Desktop Application Development
-"From Requirements to Application Structure"
+ITSD 81 Desktop Application Development
 
-This repository contains the architectural foundation for the Campus Equipment
-Borrowing System: domain models, application services, repository
-abstractions, and an in-memory implementation, with a console program
-demonstrating the "Borrow Equipment" use case. No database and no graphical
-user interface are implemented yet — that is intentional (see Part XV of the
-lab spec).
+- Laboratory Activity 1: "From Requirements to Application Structure"
+- Laboratory Activity 4: "Advanced Data-Driven Workflows and PostgreSQL Integration" (this version)
 
-The Part A requirements analysis (actors, use cases, domain concepts) is in
-[`docs/Analysis.md`](docs/Analysis.md).
+**Contributors (pair)**
+
+- Normel Khent C. Maribojoc
+- John Paul Aguilar
+
+Repository: https://github.com/maribojocnormelkhent/EquipmentBorrowing
+
+The application is a C#/.NET desktop program (Avalonia, CommunityToolkit.Mvvm) that lets laboratory staff register students and equipment,
+issue one or several items together, return items, and review histories. Data is stored in PostgreSQL through EF Core and Npgsql.
+Documents: [use-case diagram](docs/Use-Case-Diagram.md) · [use-case suite](docs/Use-Case-Suite.md) ·
+[traceability matrix](docs/Traceability-Matrix.md) · [verification evidence](docs/Verification-Evidence.md) · [analysis (Lab 1)](docs/Analysis.md) · [submission checklist](docs/Submission-Checklist.md).
 
 ---
 
-## 1. Solution Structure
+## Part I: Laboratory Activity 4
+
+### 1. Prerequisites
+
+| Tool | Version |
+|---|---|
+| .NET SDK | 10.0 |
+| PostgreSQL | 16 or newer (developed on 18) |
+| pgAdmin 4 | optional, for inspecting data |
+| Git | any recent version |
+| EF Core tools | `dotnet tool install --global dotnet-ef` |
+
+### 2. Install and create the database
+
+1. Install PostgreSQL and remember the password you set for the `postgres` user.
+2. Create an empty database (pgAdmin: right-click *Databases > Create > Database*, or run `CREATE DATABASE equipment_borrowing;`).
+3. Clone the repository and restore packages:
+
+```powershell
+git clone https://github.com/maribojocnormelkhent/EquipmentBorrowing.git
+cd EquipmentBorrowing
+dotnet restore
+```
+
+### 3. Secret-free configuration
+
+No password is stored in the repository. The connection string is read from **.NET user-secrets**
+(key `ConnectionStrings:EquipmentBorrowing`) or from the environment variable that overrides it.
+
+```powershell
+dotnet user-secrets init --project src/EquipmentBorrowing.Desktop
+dotnet user-secrets set "ConnectionStrings:EquipmentBorrowing" "Host=localhost;Port=5432;Database=equipment_borrowing;Username=postgres;Password=YOUR_PASSWORD" --project src/EquipmentBorrowing.Desktop
+```
+
+Alternative for the current PowerShell session (the environment variable wins over user-secrets, and the design-time `dotnet ef` factory reads the same variable):
+
+```powershell
+$env:ConnectionStrings__EquipmentBorrowing = "Host=localhost;Port=5432;Database=equipment_borrowing;Username=postgres;Password=YOUR_PASSWORD"
+```
+
+Never commit passwords. `*.db` files are ignored by `.gitignore`.
+
+### 4. Apply migrations
+
+Migrations are **not** run automatically at startup; apply them explicitly:
+
+```powershell
+dotnet ef database update --project src/EquipmentBorrowing.Infrastructure --startup-project src/EquipmentBorrowing.Desktop
+```
+
+To create a new migration after changing the model:
+
+```powershell
+dotnet ef migrations add <Name> --project src/EquipmentBorrowing.Infrastructure --startup-project src/EquipmentBorrowing.Desktop
+```
+
+On a brand-new database EF Core may print a red "Failed executing DbCommand ... __EFMigrationsHistory" message first. This is the normal check for the history table before it exists; the migration then applies and ends with `Done.`
+
+### 5. Initial data
+
+On startup `DatabaseSeeder` inserts **3 students and 4 equipment items only when the database is empty**. It never overwrites or duplicates data in a database that already has rows. To reseed a disposable database, truncate the tables (`TRUNCATE "Borrowings","Students","Equipment" RESTART IDENTITY CASCADE;`) and restart the app.
+
+### 6. Run and test
+
+```powershell
+dotnet build
+dotnet test
+dotnet run --project src/EquipmentBorrowing.Desktop
+```
+
+Screens: Borrow Equipment · Active Borrowings · Borrowing Records · Histories · Students · Manage Equipment.
+
+**Safe failure demonstration (disposable database only).** The test seam `IFaultInjector` throws after the first borrowing of a multi-item checkout has been written, before commit:
+
+```powershell
+$env:EQUIPMENT_BORROWING_FAULT_POINT = "checkout-after-first-item"
+dotnet run --project src/EquipmentBorrowing.Desktop
+```
+
+Remove it afterwards: `Remove-Item Env:EQUIPMENT_BORROWING_FAULT_POINT`.
+
+### 7. Database design
+
+| Table | Key points |
+|---|---|
+| `Students` | `Id` PK (identity); `StudentNumber` unique, case-insensitive (`citext`); required name; optional contact; `IsAllowedToBorrow` |
+| `Equipment` | `Id` PK (identity); `Identifier` unique, case-insensitive (`citext`); required name; optional description; `IsAvailable` |
+| `Borrowings` | `Id` PK; FK to `Students` and `Equipment`; `DateBorrowed`, `ExpectedReturnDate`, `ActualReturnDate` (`date`); `Status`; check constraints; **partial unique index** `UX_Borrowings_EquipmentId_Active` on `EquipmentId` where `Status = 'Active'` so an item can have only one active borrowing |
+
+Dates are local calendar dates (`DateOnly` mapped to PostgreSQL `date`). The expected return date must be later than the checkout date. The limit is three active items per student.
+
+### 8. Architecture decisions
+
+```text
+Avalonia View → ViewModel → Application Service → Repository abstraction → EF Core (Npgsql) → PostgreSQL
+```
+
+- **Layers:** Domain (entities), Application (services, interfaces, exceptions), Infrastructure (EF Core, repositories, migrations, seeder), Desktop (Views, ViewModels, composition root in `App.axaml.cs`). Views and ViewModels contain no SQL, no connection strings and no migration code.
+- **DbContext lifetime:** the `DbContext` and repositories are **scoped**. A `DbContext` is not thread-safe and a long-lived UI object would keep stale tracked data. `IUseCaseExecutor` creates a new async DI scope for each UI operation, so each operation gets a fresh context. ViewModels are transient/singleton presentation objects that never hold a `DbContext`. The container is built with `ValidateScopes` and `ValidateOnBuild`.
+- **Transaction boundary:** `IUnitOfWork.ExecuteInTransactionAsync` wraps revalidation and all writes of a use case. Current eligibility, active count, item availability and references are checked **inside** the transaction. UC-06 writes every borrowing and availability change or none.
+- **Concurrency and integrity:** the database is the final authority. The partial unique index and unique indexes reject conflicting writes (SQLSTATE 23505), translated to `DuplicateValueException` and shown as a clear message. Updates are last-write-wins (no row version), documented as a known trade-off.
+- **Errors:** known failures roll back and are reported without credentials (`PersistenceException`). If the connection is lost at commit, `CommitOutcomeUnknownException` tells staff the outcome is unknown, there is no automatic retry, and they must reconnect and refresh first (BR-18).
+- **Responsiveness:** history and borrowing-list loading is asynchronous with a loading flag, separate empty/missing/error messages, and a request-id guard that discards stale responses (BR-19).
+- **Search and sort (BR-17):** case-insensitive partial match on student name, student number and item name (`ILIKE` with escaped wildcards), status All/Active/Returned, sort by checkout or expected return date in either direction, borrowing `Id` ascending as the tie-breaker.
+- **Dependency injection:** `Microsoft.Extensions.DependencyInjection` in `App.axaml.cs`; services scoped; ViewModels transient; `IFaultInjector` singleton.
+
+### 9. Use-case coverage
+
+Fourteen cases are implemented: UC-01 to UC-09 and UC-12 to UC-16. See the [suite](docs/Use-Case-Suite.md), [diagram](docs/Use-Case-Diagram.md) and [traceability matrix](docs/Traceability-Matrix.md). Deferred cases (UC-10, UC-11, UC-17 to UC-27) and future cases (UC-28 to UC-33) are out of scope.
+
+### 10. Git history
+
+Prior history from Laboratories 1 to 3 is preserved. Lab 4 work is committed in steps (PostgreSQL swap, schema upgrade, unit of work, management, multi-item checkout, histories and search, documentation). Show it with:
+
+```powershell
+git log --oneline
+```
+
+---
+
+## Part II: Earlier documentation (Laboratories 1 to 3)
+
+The text below is preserved from the earlier submissions. Parts that describe SQLite are marked as superseded by Part I.
+
+### 1. Solution Structure
 
 ```text
 EquipmentBorrowing/
@@ -54,7 +186,7 @@ EquipmentBorrowing/
 
 ---
 
-## 2. Dependency Direction
+### 2. Dependency Direction
 
 ```text
      ConsoleDemo (Executable / future Avalonia UI)
@@ -86,7 +218,7 @@ storage mechanism to be swapped later without changing Application code.
 
 ---
 
-## 3. Use Case Mapping
+### 3. Use Case Mapping
 
 ```text
 Actor: Student
@@ -99,7 +231,7 @@ Infrastructure Implementations Used: InMemoryStudentRepository, InMemoryEquipmen
 
 ---
 
-## 4. Reflection
+### 4. Reflection
 
 **1. Why should the application service depend on a repository interface
 instead of directly depending on a database implementation?**
@@ -143,14 +275,14 @@ operation requested by the actor?**
 borrowing rules are checked and where the actual decision to create (or
 reject) a Borrowing record is made.
 
-## Desktop Project
+### Desktop Project
 
 `EquipmentBorrowing.Desktop` is responsible for displaying information and
 collecting input. It references Application, Infrastructure, and Domain, but
 those three projects reference nothing back — they remain unaware Avalonia
 exists.
 
-## Updated Architecture
+### Updated Architecture
 
 Avalonia View
     |  Binding / Command
@@ -168,7 +300,7 @@ Repository Interface
     |
 Infrastructure Implementation
 
-## Borrow Equipment Flow
+### Borrow Equipment Flow
 
 The user selects a student and equipment in EquipmentView, then clicks
 "Borrow Equipment". This triggers EquipmentViewModel's BorrowCommand, which
@@ -178,7 +310,7 @@ business rules and returns a result, which the ViewModel turns into a status
 message. The equipment list is then reloaded so the UI reflects the new
 availability state.
 
-## Return Equipment Flow
+### Return Equipment Flow
 
 The user selects an active borrowing in BorrowingsView and clicks "Return
 Equipment". BorrowingsViewModel's ReturnCommand calls
@@ -186,7 +318,7 @@ ReturnEquipmentService.ExecuteAsync, which locates the borrowing, checks it
 hasn't already been returned, updates its status, and marks the equipment
 available again. The active borrowings list is reloaded afterward.
 
-## Architectural Reflection
+### Architectural Reflection
 
 1. Why should the View not call a repository directly? Because the View
    would then need to know about storage details and would have no single
@@ -214,9 +346,9 @@ available again. The active borrowings list is reloaded afterward.
    would change.
 
    
-## Relational Database Design
+### Relational Database Design (Lab 3 version, extended in Lab 4)
 
-See docs/database-diagram.png.
+See docs/database-diagram.png. **That image is from Lab 3 and is outdated**: Lab 4 adds `StudentNumber`, `Identifier`, `Contact`, `Description`, `ActualReturnDate`, the unique indexes and the partial unique index described in Part I, section 7.
 
 Students(Id PK, Name, IsAllowedToBorrow)
 Equipment(Id PK, Name, IsAvailable)
@@ -227,7 +359,7 @@ A Student has many Borrowings. A piece of Equipment has many Borrowings over
 time. Each Borrowing references exactly one Student and one Equipment record
 instead of repeating their details, avoiding duplicate data.
 
-## SQLite and EF Core
+### SQLite and EF Core (Lab 3, superseded by PostgreSQL in Lab 4)
 
 Microsoft.EntityFrameworkCore.Sqlite and Microsoft.EntityFrameworkCore.Design
 were added to the Infrastructure and Desktop projects. The connection string
@@ -235,14 +367,14 @@ and DbContext registration live in the Desktop project's composition root
 (App.axaml.cs) — the only place in the solution aware that SQLite is the
 storage mechanism in use.
 
-## DbContext
+### DbContext
 
 EquipmentBorrowingDbContext exposes the three DbSets (Students, Equipment,
 Borrowings) and applies the entity configurations found in
 Persistence/Configurations. It is only ever constructed and used inside
 Infrastructure repository classes — never from a View or ViewModel.
 
-## Repository Transition
+### Repository Transition
 
 IStudentRepository, IEquipmentRepository, and IBorrowingRepository are
 unchanged from Lab 1. InMemoryStudentRepository, InMemoryEquipmentRepository,
@@ -252,7 +384,7 @@ registers EfStudentRepository, EfEquipmentRepository, and
 EfBorrowingRepository instead, each backed by EquipmentBorrowingDbContext
 and SQLite.
 
-## Migration Process
+### Migration Process (Lab 3, superseded: see the PostgreSQL migration steps above)
 
 Run from Package Manager Console with Default project set to
 EquipmentBorrowing.Infrastructure and Startup project set to
@@ -261,36 +393,22 @@ EquipmentBorrowing.Desktop:
 Add-Migration InitialCreate
 Update-Database
 
-## Generated SQL
+### Generated SQL
 
-LINQ Query:
-_context.Equipment.AsNoTracking().ToListAsync();
+The Lab 3 placeholder was replaced. To see the SQL that EF Core sends to PostgreSQL, enable
+`LogTo`/`EnableSensitiveDataLogging` temporarily in a development build, or read the statements in
+pgAdmin under *Tools > Server Activity*. The Lab 4 queries (for example the history join in
+`EfBorrowingQueryRepository`) translate to a three-table `JOIN` with `ILIKE` filters and
+`ORDER BY ... , "Id"`.
 
-Generated SQL:
-(paste what Part 14 printed here)
-
-Explanation:
-Selects every column from the Equipment table with no tracking, since this
-list is only displayed, not modified.
-
-LINQ Query:
-_context.Borrowings.AsNoTracking().Where(b => b.Status == BorrowingStatus.Active).ToListAsync();
-
-Generated SQL:
-(paste what Part 14 printed here)
-
-Explanation:
-Filters Borrowings down to rows where Status equals the stored string value
-for Active.
-
-## Persistence Demonstration
+### Persistence Demonstration
 
 A borrowing was created, the application was fully closed, and on relaunch
 the Active Borrowings list still showed the same record, confirming data
 survives beyond the application's runtime. The same was verified after a
 return operation.
 
-## Architectural Reflection
+### Architectural Reflection
 
 1. Why did the application not need to be completely rewritten when SQLite
    was introduced? Because Domain and Application only ever depended on
