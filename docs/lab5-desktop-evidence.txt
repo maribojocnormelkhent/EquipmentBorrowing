@@ -1,0 +1,29 @@
+T07 desktop command registration and edits: student 6 (ST-UI-bb34b70e), item 9 (EQ-UI-bb34b70e).
+T07 checkout, return and displayed history collection: borrowing 7 is Returned.
+T07 independent PUT /api/v1/equipment/9 -> HTTP 200 {"id":9,"equipmentCode":"EQ-UI-bb34b70e","name":"Changed through independent HTTP","description":null,"isAvailable":true}; desktop Search command displayed the new value.
+T07 persisted test keys: student=6, equipment=9, borrowing=7.
+ Id | StudentNumber  |          Name           | Contact | IsAllowedToBorrow
+----+----------------+-------------------------+---------+-------------------
+  6 | ST-UI-bb34b70e | Desktop Student Updated |         | t
+(1 row)
+
+ Id |   Identifier   |               Name               | Description | IsAvailable
+----+----------------+----------------------------------+-------------+-------------
+  9 | EQ-UI-bb34b70e | Changed through independent HTTP |             | t
+(1 row)
+
+ Id | StudentId | EquipmentId | DateBorrowed | ExpectedReturnDate | ActualReturnDate |  Status
+----+-----------+-------------+--------------+--------------------+------------------+----------
+  7 |         6 |           9 | 2026-11-28   | 2026-12-05         | 2026-11-28       | Returned
+(1 row)
+
+
+T07 and T08, 2026-11-28. Windows Avalonia desktop and the localhost API used the isolated equipment_borrowing_lab5 database.
+T07 workflow checks above invoked the same ViewModel commands bound by the Avalonia views. The following refresh and failure checks were observed in the running Avalonia window.
+Manage Equipment initially displayed “Restart Item” with identifier EQ-055.
+Independent PUT /api/v1/equipment/8 returned HTTP 200 with name “Restart Item - HTTP refresh” and isAvailable true.
+Clicking Search in Manage Equipment fetched fresh data and displayed “Restart Item - HTTP refresh” with identifier EQ-055.
+With the API stopped, clicking Search displayed “Could not reach the API. Check that it is running and refresh.”
+With the API listening and its database endpoint deliberately invalid, clicking Search displayed “HTTP 500: The server could not complete the request. Refresh before retrying.”
+After restoring the valid database configuration and restarting the API, clicking Search displayed “Changed through independent HTTP” and “Restart Item - HTTP refresh” again. The earlier server error was cleared.
+See Lab5-Smoke.md and lab5-http-evidence.txt for independent wire statuses and PostgreSQL restart evidence.
